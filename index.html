@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milvia.ai | Intelligent RAG for Power, Utilities & Financial Audit</title>
+    <!-- Modern Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Design Tokens & CSS Variables */
+        :root {
+            --bg-color: #080710;
+            --panel-bg: rgba(255, 255, 255, 0.02);
+            --panel-bg-hover: rgba(255, 255, 255, 0.04);
+            --border-color: rgba(255, 255, 255, 0.07);
+            --border-color-glow: rgba(99, 102, 241, 0.3);
+            
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            
+            --primary-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+            --secondary-gradient: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+            --glow-color: rgba(168, 85, 247, 0.15);
+            
+            --font-main: 'Plus Jakarta Sans', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        /* Base Resets */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #080710;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3f3f46;
+        }
+
+        /* Glowing background decorations */
+        .glowing-orbs {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 1400px;
+            height: 600px;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(140px);
+            opacity: 0.35;
+            mix-blend-mode: screen;
+            animation: floatOrb 12s infinite alternate ease-in-out;
+        }
+        .orb-1 {
+            background: #6366f1;
+            width: 350px;
+            height: 350px;
+            top: -100px;
+            left: 10%;
+        }
+        .orb-2 {
+            background: #ec4899;
+            width: 400px;
+            height: 400px;
+            top: -50px;
+            right: 10%;
+            animation-delay: -4s;
+        }
+        .orb-3 {
+            background: #06b6d4;
+            width: 300px;
+            height: 300px;
+            top: 250px;
+            left: 40%;
+            animation-delay: -8s;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(40px) scale(1.1); }
+        }
+
+        /* Container & Navigation */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo svg {
+            fill: url(#logoGradient);
+            width: 28px;
+            height: 28px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .btn {
+            background: var(--text-primary);
+            color: var(--bg-color);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: none;
+        }
+
+        .btn-gradient {
+            background: var(--primary-gradient);
+            color: white;
+            box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3);
+        }
+        
+        .btn-gradient:hover {
+            box-shadow: 0 6px 20px rgba(168, 85, 247, 0.5);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 100px 0 60px 0;
+        }
+
+        .badge-live {
+            background: rgba(168, 85, 247, 0.1);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            color: #d8b4fe;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 24px;
+        }
+        
+        .badge-live .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #ec4899;
+            border-radius: 50%;
+            animation: pulseDot 1.5s infinite;
+        }
+
+        @keyframes pulseDot {
+            0% { transform: scale(0.9); opacity: 0.6; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(0.9); opacity: 0.6; }
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -2px;
+            margin-bottom: 24px;
+            background: linear-gradient(to right, #ffffff 40%, #e2e8f0 70%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero h1 span {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 750px;
+            margin: 0 auto 40px auto;
+            line-height: 1.7;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        /* Interactive Playground Section */
+        .playground-section {
+            padding: 40px 0 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 48px auto;
+            font-size: 1.1rem;
+        }
+
+        .playground {
+            background: rgba(10, 9, 18, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            backdrop-filter: blur(20px);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        @media (max-width: 900px) {
+            .hero h1 { font-size: 2.8rem; }
+            .playground { grid-template-columns: 1fr; }
+        }
+
+        /* Left Side: Playground Controller */
+        .pg-control {
+            padding: 32px;
+            border-right: 1px solid var(--border-color);
+        }
+
+        .tab-buttons {
+            display: flex;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 24px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            padding: 12px;
+            font-family: var(--font-main);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .tab-btn.active {
+            background: rgba(255,255,255,0.08);
+            color: var(--text-primary);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .doc-meta {
+            background: rgba(255,255,255,0.01);
+            border: 1px dashed var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .doc-meta svg {
+            color: #a855f7;
+            width: 24px;
+            height: 24px;
+        }
+
+        .doc-meta-info h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .doc-meta-info p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .question-list-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .question-option {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            text-align: left;
+            width: 100%;
+            color: var(--text-secondary);
+            font-family: var(--font-main);
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .question-option:hover {
+            background: var(--panel-bg-hover);
+            border-color: var(--border-color-glow);
+            color: var(--text-primary);
+            transform: translateX(4px);
+        }
+
+        .question-option::after {
+            content: '→';
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            color: #a855f7;
+        }
+
+        .question-option:hover::after {
+            opacity: 1;
+        }
+
+        /* Right Side: RAG Pipeline Console Visualizer */
+        .pg-console {
+            background: #040308;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 480px;
+        }
+
+        .console-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 16px;
+            margin-bottom: 16px;
+        }
+
+        .console-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .console-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ef4444;
+        }
+        .console-dot:nth-child(2) { background: #eab308; }
+        .console-dot:nth-child(3) { background: #22c55e; }
+
+        .console-badge {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            background: rgba(34, 197, 94, 0.1);
+            color: #4ade80;
+            padding: 4px 8px;
+            border-radius: 4px;
+            border: 1px solid rgba(34, 197, 94, 0.2);
+        }
+
+        .console-body {
+            flex-grow: 1;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            overflow-y: auto;
+            margin-bottom: 16px;
+        }
+
+        .console-welcome {
+            color: var(--text-muted);
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .console-welcome svg {
+            width: 48px;
+            height: 48px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .console-step {
+            margin-bottom: 14px;
+            line-height: 1.5;
+            animation: fadeIn 0.3s forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .console-step-head {
+            color: #d8b4fe;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .console-step-body {
+            color: var(--text-secondary);
+            padding-left: 20px;
+            border-left: 1px solid rgba(255,255,255,0.05);
+            margin-left: 8px;
+        }
+
+        .console-success {
+            color: #4ade80;
+        }
+
+        .retrieved-chunk {
+            font-size: 0.75rem;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 6px;
+            padding: 8px;
+            margin-top: 6px;
+            color: #94a3b8;
+        }
+
+        .console-answer {
+            background: rgba(168, 85, 247, 0.05);
+            border: 1px solid rgba(168, 85, 247, 0.15);
+            border-radius: 8px;
+            padding: 16px;
+            color: var(--text-primary);
+            margin-top: 12px;
+            line-height: 1.6;
+        }
+
+        .console-answer strong {
+            color: #f472b6;
+        }
+
+        /* Industry Problems & Solutions Section */
+        .industries-section {
+            padding: 80px 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .industries-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+        }
+
+        @media (max-width: 800px) {
+            .industries-grid { grid-template-columns: 1fr; }
+        }
+
+        .industry-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 40px;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .industry-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, transparent 100%);
+            pointer-events: none;
+        }
+
+        .industry-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--border-color-glow);
+            box-shadow: 0 12px 30px rgba(99, 102, 241, 0.08);
+        }
+
+        .card-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .industry-card:nth-child(1) .card-icon {
+            background: rgba(6, 182, 212, 0.1);
+            color: #06b6d4;
+            border: 1px solid rgba(6, 182, 212, 0.2);
+        }
+
+        .industry-card:nth-child(2) .card-icon {
+            background: rgba(168, 85, 247, 0.1);
+            color: #a855f7;
+            border: 1px solid rgba(168, 85, 247, 0.2);
+        }
+
+        .industry-card h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: -0.3px;
+        }
+
+        .problem-tag {
+            background: rgba(239, 68, 68, 0.06);
+            border: 1px solid rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+
+        .solution-tag {
+            background: rgba(34, 197, 94, 0.06);
+            border: 1px solid rgba(34, 197, 94, 0.15);
+            color: #4ade80;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+
+        .industry-list {
+            list-style: none;
+            margin-top: 16px;
+        }
+
+        .industry-list li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 12px;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .industry-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        .industry-card:nth-child(1) .industry-list li::before {
+            color: #06b6d4;
+        }
+
+        .industry-card:nth-child(2) .industry-list li::before {
+            color: #a855f7;
+        }
+
+        /* Technology & Infrastructure Section */
+        .tech-section {
+            padding: 80px 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        @media (max-width: 900px) {
+            .tech-grid { grid-template-columns: 1fr; }
+        }
+
+        .tech-info h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+        }
+
+        .tech-info p {
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            font-size: 1.05rem;
+        }
+
+        .tech-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .tech-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid var(--border-color);
+            padding: 12px 16px;
+            border-radius: 10px;
+        }
+
+        .tech-item-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .tech-item-desc {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* Flow Diagram styling */
+        .flow-diagram {
+            background: rgba(10, 9, 18, 0.4);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .flow-step {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            position: relative;
+        }
+
+        .flow-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 40px;
+            width: 2px;
+            height: 20px;
+            background: linear-gradient(to bottom, #a855f7, transparent);
+        }
+
+        .flow-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-weight: 600;
+            color: #d8b4fe;
+            flex-shrink: 0;
+        }
+
+        .flow-content h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .flow-content p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* Founder Section */
+        .founder-section {
+            padding: 80px 0;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .founder-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 40px;
+            position: relative;
+        }
+
+        .founder-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            margin: 0 auto 24px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: white;
+            box-shadow: 0 8px 24px rgba(168, 85, 247, 0.3);
+        }
+
+        .founder-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .founder-card p.title {
+            color: #d8b4fe;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        .founder-card p.bio {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 48px 0;
+            text-align: center;
+            background: rgba(4, 3, 8, 0.5);
+        }
+
+        .footer-logo {
+            font-size: 1.3rem;
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 16px;
+            display: inline-block;
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--text-primary);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Glowing Background Decorative Blobs -->
+    <div class="glowing-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Main Navigation -->
+    <div class="container">
+        <header>
+            <a href="#" class="logo">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#6366f1" />
+                            <stop offset="50%" stop-color="#a855f7" />
+                            <stop offset="100%" stop-color="#ec4899" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                </svg>
+                Milvia.ai
+            </a>
+            <nav class="nav-links">
+                <a href="#playground">Playground</a>
+                <a href="#solutions">Solutions</a>
+                <a href="#architecture">Architecture</a>
+                <a href="#founder">Founder</a>
+                <a href="mailto:your-email@example.com" class="btn btn-outline">Contact</a>
+            </nav>
+        </header>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="container">
+        <div class="hero">
+            <div class="badge-live">
+                <div class="pulse-dot"></div>
+                Production RAG Engine Active
+            </div>
+            <h1>Document Intelligence for <br><span>Energy Utilities & Financial Audit</span></h1>
+            <p>
+                Milvia.ai is a high-performance, modular RAG system designed for complex, highly regulated industries. Accelerate compliance verification, automate tariff analysis, and streamline audit matching with vector-search queries.
+            </p>
+            <div class="hero-actions">
+                <a href="#playground" class="btn btn-gradient">Try Live Demo</a>
+                <a href="https://github.com/your-username/production-rag" class="btn btn-outline" target="_blank">
+                    <svg style="width: 18px; height: 18px; fill: currentColor;" viewBox="0 0 24 24">
+                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                    </svg>
+                    View on GitHub
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live RAG Interactive Playground -->
+    <section id="playground" class="container playground-section">
+        <h2 class="section-title">Experience the RAG Engine</h2>
+        <p class="section-subtitle">Select a target industry document and trigger a semantic query. See the underlying ingestion, search, and generation steps run in real time.</p>
+        
+        <div class="playground">
+            <!-- Left Panel -->
+            <div class="pg-control">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" id="tab-audit" onclick="selectTab('audit')">
+                        <svg style="width:16px;height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        Audit & Tax (CA)
+                    </button>
+                    <button class="tab-btn" id="tab-utility" onclick="selectTab('utility')">
+                        <svg style="width:16px;height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        Power & Utilities
+                    </button>
+                </div>
+
+                <div class="doc-meta">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                    <div class="doc-meta-info">
+                        <h4 id="doc-title">CA_Audit_Form_3CD_Compliance.pdf</h4>
+                        <p id="doc-details">Parsed with PyMuPDF • 18 Pages • Block-chunked with overlap</p>
+                    </div>
+                </div>
+
+                <div class="question-list-title">Select a query to test the pipeline:</div>
+                <div id="questions-container">
+                    <!-- Questions will be loaded by javascript -->
+                </div>
+            </div>
+
+            <!-- Right Panel: Console Visualizer -->
+            <div class="pg-console">
+                <div class="console-header">
+                    <div class="console-dots">
+                        <div class="console-dot"></div>
+                        <div class="console-dot"></div>
+                        <div class="console-dot"></div>
+                    </div>
+                    <div class="console-badge">MILVIA-RAG v1.0.0</div>
+                </div>
+
+                <div class="console-body" id="console-output">
+                    <div class="console-welcome">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 00-2 2z"></path></svg>
+                        <p>Select a question on the left to trace the pipeline execution...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions / Core Industry Problems -->
+    <section id="solutions" class="container industries-section">
+        <h2 class="section-title">Solving Complex Industry Regulations</h2>
+        <p class="section-subtitle">General LLMs fail at granular regulatory context. Milvia.ai is specifically optimized for these intensive document domains.</p>
+        
+        <div class="industries-grid">
+            <!-- Card 1: Utilities -->
+            <div class="industry-card">
+                <div class="card-icon">
+                    <svg style="width:28px;height:28px;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </div>
+                <div class="problem-tag">Domain: Power & Utilities</div>
+                <h3>Grid Codes & Tariff Adjustments</h3>
+                <p style="color:var(--text-secondary); margin-bottom: 20px;">
+                    Energy boards release tariff schedules that run into hundreds of pages. Engineers, billing compliance teams, and legal advisors must map rates, penalties, and banking laws continuously.
+                </p>
+                <ul class="industry-list">
+                    <li>Query solar net-metering banking limits and purchase terms</li>
+                    <li>Extract Power Factor incentive models and step-down billing rules</li>
+                    <li>Compare wheeling loss equations across EHV, HT, and LT levels</li>
+                    <li>Extract grid compliance clauses from state utility tariff reports</li>
+                </ul>
+            </div>
+
+            <!-- Card 2: CA & Audit -->
+            <div class="industry-card">
+                <div class="card-icon">
+                    <svg style="width:28px;height:28px;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                </div>
+                <div class="solution-tag">Domain: Audit & CA Practitioners</div>
+                <h3>Statutory Audits & Tax Verification</h3>
+                <p style="color:var(--text-secondary); margin-bottom: 20px;">
+                    Chartered accountants verify hundreds of business clauses against shifting tax codes. Manual review leads to missed audit flags and compliance penalties.
+                </p>
+                <ul class="industry-list">
+                    <li>Cross-reference ledger items with Section 43B payment rules</li>
+                    <li>Identify depreciation rate mismatches between Companies Act & IT Act</li>
+                    <li>Verify Section 44AB tax audit reporting requirement checklists</li>
+                    <li>Confirm filing compliance timelines for special category accounts</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture & Platform Tech Stack -->
+    <section id="architecture" class="container tech-section">
+        <div class="tech-grid">
+            <div class="tech-info">
+                <h3>Built on a Production-Grade RAG Pipeline</h3>
+                <p>
+                    Milvia.ai implements a highly scalable, decoupled architecture designed to serve high-volume document ingestion and sub-second retrieval.
+                </p>
+                <div class="tech-list">
+                    <div class="tech-item">
+                        <div>
+                            <div class="tech-item-name">FastAPI Backend</div>
+                            <div class="tech-item-desc">High speed REST API</div>
+                        </div>
+                    </div>
+                    <div class="tech-item">
+                        <div>
+                            <div class="tech-item-name">Milvus Database</div>
+                            <div class="tech-item-desc">Optimized vector search</div>
+                        </div>
+                    </div>
+                    <div class="tech-item">
+                        <div>
+                            <div class="tech-item-name">Gemini Embeddings</div>
+                            <div class="tech-item-desc">State of the art semantic map</div>
+                        </div>
+                    </div>
+                    <div class="tech-item">
+                        <div>
+                            <div class="tech-item-name">Groq completions</div>
+                            <div class="tech-item-desc">Ultra low latency answers</div>
+                        </div>
+                    </div>
+                    <div class="tech-item">
+                        <div>
+                            <div class="tech-item-name">PyMuPDF</div>
+                            <div class="tech-item-desc">Clean document text parsing</div>
+                        </div>
+                    </div>
+                    <div class="tech-item">
+                        <div>
+                            <div class="tech-item-name">Docker Ready</div>
+                            <div class="tech-item-desc">Seamless cloud deploys</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Architecture Diagram -->
+            <div class="flow-diagram">
+                <h4 style="margin-bottom: 10px; font-weight: 700; font-size: 1.1rem;">Data Processing & Inference Flow</h4>
+                
+                <div class="flow-step">
+                    <div class="flow-number">1</div>
+                    <div class="flow-content">
+                        <h4>Document Upload & Ingestion</h4>
+                        <p>PyMuPDF extracts clean text pages from complex PDF formats, maintaining structure and tables.</p>
+                    </div>
+                </div>
+                
+                <div class="flow-step">
+                    <div class="flow-number">2</div>
+                    <div class="flow-content">
+                        <h4>Chunking & Embeddings generation</h4>
+                        <p>Overlapping text chunks pass to the Gemini API (`gemini-embedding-2`) to generate 1536-dimensional vectors.</p>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="flow-number">3</div>
+                    <div class="flow-content">
+                        <h4>Milvus Vector Storage</h4>
+                        <p>Vectors index inside Milvus Lite (local client for dev) or Standalone (for enterprise scale deployments).</p>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="flow-number">4</div>
+                    <div class="flow-content">
+                        <h4>Semantic Query & Generation</h4>
+                        <p>User queries query the Milvus vector space. Best matching segments feed into Groq's Llama 3.1 model for high speed compliance verification.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Founder Section -->
+    <section id="founder" class="container founder-section">
+        <h2 class="section-title">Meet the Founder</h2>
+        <p class="section-subtitle">Architecting systems that translate complex compliance paperwork into instant data structures.</p>
+        
+        <div class="founder-card">
+            <div class="founder-avatar">G</div>
+            <h3>Gunda Chandra Mouli</h3>
+            <p class="title">Founder & Software Architect</p>
+            <p class="bio">
+                Building AI solutions that optimize compliance workloads. Combining expertise in Python backend architectures, high-volume vector search, and customized retrieval-augmented pipelines to solve regulatory auditing bottle-necks in energy markets and corporate tax audits.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">Milvia.ai</div>
+            <div class="footer-links">
+                <a href="#playground">Demo</a>
+                <a href="#solutions">Industry Verticals</a>
+                <a href="#architecture">Architecture</a>
+                <a href="mailto:your-email@example.com">Contact Support</a>
+            </div>
+            <p>&copy; 2026 Milvia.ai. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- RAG Simulator Logic -->
+    <script>
+        const mockData = {
+            audit: {
+                title: "CA_Audit_Form_3CD_Compliance.pdf",
+                details: "Parsed with PyMuPDF • 18 Pages • Block-chunked with overlap",
+                questions: [
+                    "What are the reporting requirements for Section 43B disallowances?",
+                    "Identify potential compliance risks in depreciation calculations.",
+                    "Compare depreciation methods used with Income Tax Act rules."
+                ],
+                answers: {
+                    "What are the reporting requirements for Section 43B disallowances?": {
+                        retrieved: [
+                            "Page 12: Section 43B specifies that certain deductions (like taxes, duties, employee benefits) are allowed only on actual payment...",
+                            "Page 14: Clause 26 of Form 3CD requires chartered accountants to report the liability outstanding at the end of the financial year..."
+                        ],
+                        text: "Under **Section 43B** of the Income Tax Act, expenditures such as employer contributions to provident funds, taxes, and leave encashment are allowed only on an actual payment basis. For the tax audit in **Form 3CD (Clause 26)**, the practitioner must report: <br><br>1. Any sum payable at the start of the year that was paid during the year.<br>2. Any sum incurred during the year but unpaid before the due date of filing the return. <br><br><em>Recommendation:</em> Cross-reference ledger accounts with return filing dates to verify actual payment timelines."
+                    },
+                    "Identify potential compliance risks in depreciation calculations.": {
+                        retrieved: [
+                            "Page 7: Depreciation rates applied in financial statements: Computer systems @ 40%, Plant & Machinery @ 15%...",
+                            "Page 8: Discrepancy observed in life evaluation of intangible assets under Company Act vs Income Tax Act."
+                        ],
+                        text: "The primary compliance risk identified is the mismatch in **depreciation rates and asset classification**:<br><br>1. **Intangible Assets:** Amortized over 5 years in books, but IT Act requires depreciation at 25% on Block of Assets.<br>2. **Block of Assets:** Verify if additions made for more than 180 days received full rate, and additions for less than 180 days received half rate under Section 32."
+                    },
+                    "Compare depreciation methods used with Income Tax Act rules.": {
+                        retrieved: [
+                            "Page 9: Straight Line Method (SLM) used for books representation.",
+                            "Page 10: Written Down Value (WDV) block of assets method is mandatory for Income Tax Act reporting."
+                        ],
+                        text: "The financial statements utilize the **Straight Line Method (SLM)** as per Schedule II of the Companies Act, 2013. However, for tax audit filings, the **Written Down Value (WDV)** method is mandatory. <br><br><em>Reconciliation Required:</em> A comprehensive deferred tax asset/liability calculation must be prepared to account for the temporary difference between book depreciation and tax depreciation."
+                    }
+                }
+            },
+            utility: {
+                title: "Utility_Tariff_Order_MERC_2026.pdf",
+                details: "Parsed with PyMuPDF • 145 Pages • Grid-Structure parsing enabled",
+                questions: [
+                    "What are the solar net-metering tariff adjustments for commercial users?",
+                    "Summarize the wheeling charges structure for open access consumers.",
+                    "Are there any grid compliance penalties mentioned for power factor deviation?"
+                ],
+                answers: {
+                    "What are the solar net-metering tariff adjustments for commercial users?": {
+                        retrieved: [
+                            "Page 45: Solar Net-Metering rules for commercial consumers allow grid banking at ₹3.80/kWh offset...",
+                            "Page 47: Excess energy generated beyond 105% of consumer consumption will be purchased by the utility at the APPC rate."
+                        ],
+                        text: "According to the **MERC 2026 Tariff Order**, solar net-metering tariff adjustments for commercial users are structured as follows:<br><br>1. **Grid Offsetting:** Energy fed into the grid offset at a standard rate of **₹3.80 per kWh**.<br>2. **Banking Cycle:** Banking is permitted on a monthly cycle. Unutilized banked energy at the end of the financial year is settled by the distribution licensee at the **Average Power Purchase Cost (APPC)** of ₹3.20/kWh.<br>3. **Billing Cap:** Maximum net-metering capacity is capped at 100% of the sanctioned contract demand."
+                    },
+                    "Summarize the wheeling charges structure for open access consumers.": {
+                        retrieved: [
+                            "Page 89: Wheeling charges for 33 kV consumers are fixed at ₹0.18/kWh with 4.5% transmission losses.",
+                            "Page 91: HT consumers below 33 kV face wheeling charges of ₹0.55/kWh with 8.0% loss tracking."
+                        ],
+                        text: "The wheeling charges for **Open Access consumers** under the 2026 Tariff Order depend on voltage levels:<br><br>1. **EHV/HT (33 kV and above):** Wheeling charges are set at **₹0.18 per kWh**, with transmission losses pegged at **4.5%**.<br>2. **HT (Below 33 kV):** Wheeling charges are **₹0.55 per kWh**, with wheeling losses tracked at **8.0%**.<br>3. **Surcharge:** A cross-subsidy surcharge (CSS) of ₹1.45/kWh applies to third-party open access transactions."
+                    },
+                    "Are there any grid compliance penalties mentioned for power factor deviation?": {
+                        retrieved: [
+                            "Page 112: Penalty for power factor dropping below 0.90 is 1.5% premium on energy charges per 0.01 drop.",
+                            "Page 113: Power factor incentive of up to 1.0% is offered for maintaining power factor above 0.95."
+                        ],
+                        text: "Yes, the tariff order specifies clear compliance mechanisms for **Power Factor (PF)**:<br><br>1. **Penalties:** If the average monthly PF falls below **0.90**, a penalty is levied at **1.5%** of the energy charge billing for every 0.01 step drop.<br>2. **Incentives:** Consumers maintaining a PF above **0.95** receive a discount of **0.5%** on energy charges, rising to **1.0%** for a perfect PF of 1.00.<br>3. **Critical Threshold:** A PF below 0.85 can trigger immediate grid disconnection warnings."
+                    }
+                }
+            }
+        };
+
+        let currentTab = 'audit';
+
+        function selectTab(tab) {
+            currentTab = tab;
+            
+            // Toggle active classes on tab buttons
+            document.getElementById('tab-audit').classList.toggle('active', tab === 'audit');
+            document.getElementById('tab-utility').classList.toggle('active', tab === 'utility');
+            
+            // Update document meta info
+            document.getElementById('doc-title').innerText = mockData[tab].title;
+            document.getElementById('doc-details').innerText = mockData[tab].details;
+            
+            // Load questions
+            loadQuestions();
+            
+            // Reset Console
+            document.getElementById('console-output').innerHTML = `
+                <div class="console-welcome">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 00-2 2z"></path></svg>
+                    <p>Select a question on the left to trace the pipeline execution...</p>
+                </div>
+            `;
+        }
+
+        function loadQuestions() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+            
+            mockData[currentTab].questions.forEach(question => {
+                const btn = document.createElement('button');
+                btn.className = 'question-option';
+                btn.innerText = question;
+                btn.onclick = () => runQuery(question);
+                container.appendChild(btn);
+            });
+        }
+
+        function runQuery(question) {
+            const consoleOutput = document.getElementById('console-output');
+            const data = mockData[currentTab].answers[question];
+            
+            consoleOutput.innerHTML = '';
+            
+            // Step 1: User Request Ingest
+            appendConsoleStep("1. USER QUERY RECEIVED", `"${question}"`);
+            
+            setTimeout(() => {
+                // Step 2: Vector Search
+                appendConsoleStep("2. GEMINI API EMBEDDING", `Generating 1536-dimensional query vector via <code>gemini-embedding-2</code>...`);
+                
+                setTimeout(() => {
+                    // Step 3: Milvus Query
+                    let chunkText = "";
+                    data.retrieved.forEach(chunk => {
+                        chunkText += `<div class="retrieved-chunk">${chunk}</div>`;
+                    });
+                    
+                    appendConsoleStep("3. MILVUS SEARCH EXECUTION", `Querying Milvus collection. Retrived 2 matching chunks (similarity threshold > 0.82): ${chunkText}`);
+                    
+                    setTimeout(() => {
+                        // Step 4: Generation via Groq
+                        appendConsoleStep("4. INFERENCE VIA GROQ API", `Prompting LLM <code>llama-3.1-8b-instant</code> with context and questions...`);
+                        
+                        setTimeout(() => {
+                            // Final Output
+                            const responseEl = document.createElement('div');
+                            responseEl.className = 'console-step';
+                            responseEl.innerHTML = `
+                                <div class="console-step-head console-success">
+                                    <svg style="width:16px;height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                    5. SYSTEM RESPONSE GENERATED (0.42s)
+                                </div>
+                                <div class="console-step-body console-answer">
+                                    ${data.text}
+                                </div>
+                            `;
+                            consoleOutput.appendChild(responseEl);
+                            consoleOutput.scrollTop = consoleOutput.scrollHeight;
+                        }, 800);
+                        
+                    }, 1000);
+                    
+                }, 800);
+                
+            }, 600);
+        }
+
+        function appendConsoleStep(title, details) {
+            const consoleOutput = document.getElementById('console-output');
+            const stepEl = document.createElement('div');
+            stepEl.className = 'console-step';
+            stepEl.innerHTML = `
+                <div class="console-step-head">
+                    <svg style="width:12px;height:12px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    ${title}
+                </div>
+                <div class="console-step-body">
+                    ${details}
+                </div>
+            `;
+            consoleOutput.appendChild(stepEl);
+            consoleOutput.scrollTop = consoleOutput.scrollHeight;
+        }
+
+        // Initialize first tab
+        selectTab('audit');
+    </script>
+</body>
+</html>
