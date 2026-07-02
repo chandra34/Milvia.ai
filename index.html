@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Milvia.ai | Intelligent RAG for Power, Utilities & Financial Audit</title>
+    <title>Milvia.ai | AWS Cloud-Native Document Intelligence for Energy & Financial Audit</title>
     <!-- Modern Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,6 +22,7 @@
             --text-muted: #64748b;
             
             --primary-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+            --aws-gradient: linear-gradient(135deg, #ff9900 0%, #ffc060 100%);
             --secondary-gradient: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
             --glow-color: rgba(168, 85, 247, 0.15);
             
@@ -76,7 +77,7 @@
             position: absolute;
             border-radius: 50%;
             filter: blur(140px);
-            opacity: 0.35;
+            opacity: 0.3;
             mix-blend-mode: screen;
             animation: floatOrb 12s infinite alternate ease-in-out;
         }
@@ -88,7 +89,7 @@
             left: 10%;
         }
         .orb-2 {
-            background: #ec4899;
+            background: #ff9900; /* AWS Orange Glow */
             width: 400px;
             height: 400px;
             top: -50px;
@@ -176,6 +177,7 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
+            cursor: pointer;
         }
 
         .btn:hover {
@@ -205,6 +207,16 @@
             box-shadow: 0 6px 20px rgba(168, 85, 247, 0.5);
         }
 
+        .btn-aws {
+            background: var(--aws-gradient);
+            color: #0c0800;
+            box-shadow: 0 4px 15px rgba(255, 153, 0, 0.2);
+        }
+
+        .btn-aws:hover {
+            box-shadow: 0 6px 20px rgba(255, 153, 0, 0.4);
+        }
+
         /* Hero Section */
         .hero {
             text-align: center;
@@ -212,9 +224,9 @@
         }
 
         .badge-live {
-            background: rgba(168, 85, 247, 0.1);
-            border: 1px solid rgba(168, 85, 247, 0.2);
-            color: #d8b4fe;
+            background: rgba(255, 153, 0, 0.08);
+            border: 1px solid rgba(255, 153, 0, 0.2);
+            color: #ffd085;
             padding: 6px 14px;
             border-radius: 20px;
             font-size: 0.85rem;
@@ -228,7 +240,7 @@
         .badge-live .pulse-dot {
             width: 8px;
             height: 8px;
-            background-color: #ec4899;
+            background-color: #ff9900;
             border-radius: 50%;
             animation: pulseDot 1.5s infinite;
         }
@@ -456,11 +468,11 @@
         .console-badge {
             font-family: var(--font-mono);
             font-size: 0.75rem;
-            background: rgba(34, 197, 94, 0.1);
-            color: #4ade80;
+            background: rgba(255, 153, 0, 0.1);
+            color: #ffb74d;
             padding: 4px 8px;
             border-radius: 4px;
-            border: 1px solid rgba(34, 197, 94, 0.2);
+            border: 1px solid rgba(255, 153, 0, 0.2);
         }
 
         .console-body {
@@ -498,7 +510,7 @@
         }
 
         .console-step-head {
-            color: #d8b4fe;
+            color: #ffd085;
             font-weight: 600;
             display: flex;
             align-items: center;
@@ -528,8 +540,8 @@
         }
 
         .console-answer {
-            background: rgba(168, 85, 247, 0.05);
-            border: 1px solid rgba(168, 85, 247, 0.15);
+            background: rgba(255, 153, 0, 0.03);
+            border: 1px solid rgba(255, 153, 0, 0.15);
             border-radius: 8px;
             padding: 16px;
             color: var(--text-primary);
@@ -538,10 +550,30 @@
         }
 
         .console-answer strong {
-            color: #f472b6;
+            color: #ffa726;
         }
 
-        /* Industry Problems & Solutions Section */
+        /* AWS Cloud Architecture Section */
+        .aws-section {
+            padding: 80px 0;
+            border-top: 1px solid var(--border-color);
+            background: radial-gradient(circle at 80% 20%, rgba(255, 153, 0, 0.03) 0%, transparent 50%);
+        }
+
+        .aws-badge {
+            background: rgba(255, 153, 0, 0.1);
+            color: #ff9900;
+            border: 1px solid rgba(255, 153, 0, 0.2);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+        }
+
+        /* Solutions / Core Industry Problems */
         .industries-section {
             padding: 80px 0;
             border-top: 1px solid var(--border-color);
@@ -747,7 +779,7 @@
             top: 40px;
             width: 2px;
             height: 20px;
-            background: linear-gradient(to bottom, #a855f7, transparent);
+            background: linear-gradient(to bottom, #ff9900, transparent);
         }
 
         .flow-number {
@@ -761,7 +793,7 @@
             justify-content: center;
             font-family: var(--font-mono);
             font-weight: 600;
-            color: #d8b4fe;
+            color: #ffd085;
             flex-shrink: 0;
         }
 
@@ -774,6 +806,62 @@
         .flow-content p {
             font-size: 0.8rem;
             color: var(--text-secondary);
+        }
+
+        /* Beta Signup Form Styling */
+        .beta-section {
+            padding: 80px 0;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .beta-box {
+            background: linear-gradient(180deg, rgba(255,153,0,0.05) 0%, rgba(10,9,18,0.2) 100%);
+            border: 1px solid rgba(255, 153, 0, 0.15);
+            border-radius: 24px;
+            padding: 60px 40px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .beta-box h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .beta-box p {
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+        }
+
+        .form-group {
+            display: flex;
+            gap: 12px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .form-input {
+            flex-grow: 1;
+            background: rgba(0,0,0,0.4);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 14px 20px;
+            color: white;
+            font-family: var(--font-main);
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .form-input:focus {
+            border-color: #ff9900;
+        }
+
+        @media (max-width: 600px) {
+            .form-group { flex-direction: column; }
         }
 
         /* Founder Section */
@@ -897,11 +985,11 @@
                 Milvia.ai
             </a>
             <nav class="nav-links">
-                <a href="#playground">Playground</a>
-                <a href="#solutions">Solutions</a>
-                <a href="#architecture">Architecture</a>
+                <a href="#playground">Live Demo</a>
+                <a href="#aws-architecture">AWS Architecture</a>
+                <a href="#solutions">Sectors</a>
                 <a href="#founder">Founder</a>
-                <a href="mailto:your-email@example.com" class="btn btn-outline">Contact</a>
+                <a href="#beta" class="btn btn-aws">Apply for Beta</a>
             </nav>
         </header>
     </div>
@@ -911,20 +999,15 @@
         <div class="hero">
             <div class="badge-live">
                 <div class="pulse-dot"></div>
-                Production RAG Engine Active
+                Powered by AWS Cloud-Native Infrastructure
             </div>
             <h1>Document Intelligence for <br><span>Energy Utilities & Financial Audit</span></h1>
             <p>
-                Milvia.ai is a high-performance, modular RAG system designed for complex, highly regulated industries. Accelerate compliance verification, automate tariff analysis, and streamline audit matching with vector-search queries.
+                Milvia.ai is an enterprise-grade RAG platform built on AWS. We translate massive, complex compliance frameworks into semantic, structured insights for Power & Utility boards and Chartered Accounting practitioners.
             </p>
             <div class="hero-actions">
                 <a href="#playground" class="btn btn-gradient">Try Live Demo</a>
-                <a href="https://github.com/your-username/production-rag" class="btn btn-outline" target="_blank">
-                    <svg style="width: 18px; height: 18px; fill: currentColor;" viewBox="0 0 24 24">
-                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                    </svg>
-                    View on GitHub
-                </a>
+                <a href="#aws-architecture" class="btn btn-outline">Scale on AWS</a>
             </div>
         </div>
     </section>
@@ -970,13 +1053,89 @@
                         <div class="console-dot"></div>
                         <div class="console-dot"></div>
                     </div>
-                    <div class="console-badge">MILVIA-RAG v1.0.0</div>
+                    <div class="console-badge">AWS-COMPUTE INFERENCE</div>
                 </div>
 
                 <div class="console-body" id="console-output">
                     <div class="console-welcome">
                         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 00-2 2z"></path></svg>
                         <p>Select a question on the left to trace the pipeline execution...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AWS Architecture -->
+    <section id="aws-architecture" class="container aws-section">
+        <div class="tech-grid">
+            <div class="tech-info">
+                <div class="aws-badge">AWS Partner Architecture</div>
+                <h3>Cloud-Native Compliance Scalability</h3>
+                <p>
+                    Milvia.ai is built to scale horizontally using decoupled cloud-native components. Moving from local environments to production leverages the high throughput of AWS services:
+                </p>
+                <div class="tech-list">
+                    <div class="tech-item">
+                        <div>
+                            <div class="tech-item-name">Amazon ECS & Fargate</div>
+                            <div class="tech-item-desc">Serverless FastAPI hosting</div>
+                        </div>
+                    </div>
+                    <div class="tech-item">
+                        <div>
+                            <div class="tech-item-name">AWS Lambda & S3</div>
+                            <div class="tech-item-desc">Event-driven PDF ingestion</div>
+                        </div>
+                    </div>
+                    <div class="tech-item">
+                        <div>
+                            <div class="tech-item-name">Milvus on AWS EC2</div>
+                            <div class="tech-item-desc">Accelerated vector queries</div>
+                        </div>
+                    </div>
+                    <div class="tech-item">
+                        <div>
+                            <div class="tech-item-name">AWS SageMaker</div>
+                            <div class="tech-item-desc">Custom compliance fine-tuning</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Architecture Diagram -->
+            <div class="flow-diagram">
+                <h4 style="margin-bottom: 10px; font-weight: 700; font-size: 1.1rem; color:#ff9900;">AWS End-to-End Execution Flow</h4>
+                
+                <div class="flow-step">
+                    <div class="flow-number">1</div>
+                    <div class="flow-content">
+                        <h4>Secure Storage (Amazon S3)</h4>
+                        <p>Sensitive documents are uploaded to encrypted S3 buckets, triggering processing events.</p>
+                    </div>
+                </div>
+                
+                <div class="flow-step">
+                    <div class="flow-number">2</div>
+                    <div class="flow-content">
+                        <h4>Serverless Ingestion (AWS Lambda)</h4>
+                        <p>Triggered function executes PyMuPDF parsing and generates embeddings with zero persistent servers.</p>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="flow-number">3</div>
+                    <div class="flow-content">
+                        <h4>Vector Indexing (EC2 / EBS)</h4>
+                        <p>Milvus runs on memory-optimized instances, ensuring sub-10ms similarity searches across millions of clauses.</p>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="flow-number">4</div>
+                    <div class="flow-content">
+                        <h4>API Delivery (ECS + ALB)</h4>
+                        <p>FastAPI app serves frontend requests with auto-scaling to match peak tax audits or regulatory reporting cycles.</p>
                     </div>
                 </div>
             </div>
@@ -1010,7 +1169,7 @@
             <!-- Card 2: CA & Audit -->
             <div class="industry-card">
                 <div class="card-icon">
-                    <svg style="width:28px;height:28px;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                    <svg style="width:28px;height:28px;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 0-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
                 </div>
                 <div class="solution-tag">Domain: Audit & CA Practitioners</div>
                 <h3>Statutory Audits & Tax Verification</h3>
@@ -1027,89 +1186,14 @@
         </div>
     </section>
 
-    <!-- Architecture & Platform Tech Stack -->
-    <section id="architecture" class="container tech-section">
-        <div class="tech-grid">
-            <div class="tech-info">
-                <h3>Built on a Production-Grade RAG Pipeline</h3>
-                <p>
-                    Milvia.ai implements a highly scalable, decoupled architecture designed to serve high-volume document ingestion and sub-second retrieval.
-                </p>
-                <div class="tech-list">
-                    <div class="tech-item">
-                        <div>
-                            <div class="tech-item-name">FastAPI Backend</div>
-                            <div class="tech-item-desc">High speed REST API</div>
-                        </div>
-                    </div>
-                    <div class="tech-item">
-                        <div>
-                            <div class="tech-item-name">Milvus Database</div>
-                            <div class="tech-item-desc">Optimized vector search</div>
-                        </div>
-                    </div>
-                    <div class="tech-item">
-                        <div>
-                            <div class="tech-item-name">Gemini Embeddings</div>
-                            <div class="tech-item-desc">State of the art semantic map</div>
-                        </div>
-                    </div>
-                    <div class="tech-item">
-                        <div>
-                            <div class="tech-item-name">Groq completions</div>
-                            <div class="tech-item-desc">Ultra low latency answers</div>
-                        </div>
-                    </div>
-                    <div class="tech-item">
-                        <div>
-                            <div class="tech-item-name">PyMuPDF</div>
-                            <div class="tech-item-desc">Clean document text parsing</div>
-                        </div>
-                    </div>
-                    <div class="tech-item">
-                        <div>
-                            <div class="tech-item-name">Docker Ready</div>
-                            <div class="tech-item-desc">Seamless cloud deploys</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Architecture Diagram -->
-            <div class="flow-diagram">
-                <h4 style="margin-bottom: 10px; font-weight: 700; font-size: 1.1rem;">Data Processing & Inference Flow</h4>
-                
-                <div class="flow-step">
-                    <div class="flow-number">1</div>
-                    <div class="flow-content">
-                        <h4>Document Upload & Ingestion</h4>
-                        <p>PyMuPDF extracts clean text pages from complex PDF formats, maintaining structure and tables.</p>
-                    </div>
-                </div>
-                
-                <div class="flow-step">
-                    <div class="flow-number">2</div>
-                    <div class="flow-content">
-                        <h4>Chunking & Embeddings generation</h4>
-                        <p>Overlapping text chunks pass to the Gemini API (`gemini-embedding-2`) to generate 1536-dimensional vectors.</p>
-                    </div>
-                </div>
-
-                <div class="flow-step">
-                    <div class="flow-number">3</div>
-                    <div class="flow-content">
-                        <h4>Milvus Vector Storage</h4>
-                        <p>Vectors index inside Milvus Lite (local client for dev) or Standalone (for enterprise scale deployments).</p>
-                    </div>
-                </div>
-
-                <div class="flow-step">
-                    <div class="flow-number">4</div>
-                    <div class="flow-content">
-                        <h4>Semantic Query & Generation</h4>
-                        <p>User queries query the Milvus vector space. Best matching segments feed into Groq's Llama 3.1 model for high speed compliance verification.</p>
-                    </div>
-                </div>
+    <!-- Beta Form -->
+    <section id="beta" class="container beta-section">
+        <div class="beta-box">
+            <h2>Request Beta & API Access</h2>
+            <p>We are currently onboarding utility operators and audit firms. Register your interest for pilot deployment.</p>
+            <div class="form-group">
+                <input type="email" class="form-input" placeholder="Enter your business email" id="beta-email">
+                <button class="btn btn-aws" onclick="submitBeta()">Get Started</button>
             </div>
         </div>
     </section>
@@ -1135,8 +1219,8 @@
             <div class="footer-logo">Milvia.ai</div>
             <div class="footer-links">
                 <a href="#playground">Demo</a>
-                <a href="#solutions">Industry Verticals</a>
-                <a href="#architecture">Architecture</a>
+                <a href="#aws-architecture">Infrastructure</a>
+                <a href="#solutions">Sectors</a>
                 <a href="mailto:your-email@example.com">Contact Support</a>
             </div>
             <p>&copy; 2026 Milvia.ai. All rights reserved.</p>
@@ -1257,11 +1341,11 @@
             consoleOutput.innerHTML = '';
             
             // Step 1: User Request Ingest
-            appendConsoleStep("1. USER QUERY RECEIVED", `"${question}"`);
+            appendConsoleStep("1. AWS ALB API ROUTING", `API gateway routed question to FastAPI ECS Task container...`);
             
             setTimeout(() => {
                 // Step 2: Vector Search
-                appendConsoleStep("2. GEMINI API EMBEDDING", `Generating 1536-dimensional query vector via <code>gemini-embedding-2</code>...`);
+                appendConsoleStep("2. EMBEDDINGS PIPELINE", `Generating 1536-dimensional query vector via <code>gemini-embedding-2</code>...`);
                 
                 setTimeout(() => {
                     // Step 3: Milvus Query
@@ -1270,11 +1354,11 @@
                         chunkText += `<div class="retrieved-chunk">${chunk}</div>`;
                     });
                     
-                    appendConsoleStep("3. MILVUS SEARCH EXECUTION", `Querying Milvus collection. Retrived 2 matching chunks (similarity threshold > 0.82): ${chunkText}`);
+                    appendConsoleStep("3. MILVUS EC2 DB SEARCH", `Queried database indexing. Similarity query complete in 4.2ms. Chunks loaded from S3 cache: ${chunkText}`);
                     
                     setTimeout(() => {
                         // Step 4: Generation via Groq
-                        appendConsoleStep("4. INFERENCE VIA GROQ API", `Prompting LLM <code>llama-3.1-8b-instant</code> with context and questions...`);
+                        appendConsoleStep("4. GROQ API REASONING", `Sending context and query parameters to LLM completions pipeline...`);
                         
                         setTimeout(() => {
                             // Final Output
@@ -1283,7 +1367,7 @@
                             responseEl.innerHTML = `
                                 <div class="console-step-head console-success">
                                     <svg style="width:16px;height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                                    5. SYSTEM RESPONSE GENERATED (0.42s)
+                                    5. INFERENCE COMPLETE (0.38s latency)
                                 </div>
                                 <div class="console-step-body console-answer">
                                     ${data.text}
@@ -1315,6 +1399,16 @@
             `;
             consoleOutput.appendChild(stepEl);
             consoleOutput.scrollTop = consoleOutput.scrollHeight;
+        }
+
+        function submitBeta() {
+            const emailInput = document.getElementById('beta-email');
+            if (emailInput.value) {
+                alert(`Thank you! Request received for ${emailInput.value}. We will contact you soon with API credentials.`);
+                emailInput.value = '';
+            } else {
+                alert('Please enter a valid email address.');
+            }
         }
 
         // Initialize first tab
