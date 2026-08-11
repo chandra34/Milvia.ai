@@ -3,46 +3,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Milvia.ai | AWS Cloud-Native Document Intelligence for Energy & Financial Audit</title>
-    <!-- Modern Google Fonts -->
+    <title>Milvia.ai | Industrial AI Agents for SAP ERP & OPC UA Telemetry</title>
+    <meta name="description" content="Milvia.ai unifies plant machine telemetry, SAP ERP work orders, OEM manuals, and safety SOPs into zero-hallucination AI agents for plant managers, enterprise maintenance, and industrial operations.">
+    <meta property="og:title" content="Milvia.ai | Industrial AI Platform">
+    <meta property="og:description" content="Connect your factory floor to intelligent AI agents. From real-time OPC UA telemetry to SAP ERP stock and OEM manuals.">
+    <meta property="og:type" content="website">
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
     <style>
-        /* Design Tokens & CSS Variables */
+        /* ==========================================================================
+           1. CORE DESIGN SYSTEM & TOKENS
+           ========================================================================== */
         :root {
-            --bg-color: #080710;
-            --panel-bg: rgba(255, 255, 255, 0.02);
-            --panel-bg-hover: rgba(255, 255, 255, 0.04);
-            --border-color: rgba(255, 255, 255, 0.07);
-            --border-color-glow: rgba(99, 102, 241, 0.3);
+            --bg-color: #080b11;
+            --panel-bg: rgba(15, 23, 42, 0.5);
+            --panel-border: rgba(255, 255, 255, 0.06);
+            --panel-border-hover: rgba(6, 182, 212, 0.3);
             
             --text-primary: #f8fafc;
             --text-secondary: #94a3b8;
             --text-muted: #64748b;
             
-            --primary-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
-            --aws-gradient: linear-gradient(135deg, #ff9900 0%, #ffc060 100%);
-            --secondary-gradient: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
-            --glow-color: rgba(168, 85, 247, 0.15);
+            --primary-gradient: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+            --accent-glow: rgba(6, 182, 212, 0.2);
+            --aws-glow: rgba(255, 153, 0, 0.15);
             
-            --font-main: 'Plus Jakarta Sans', sans-serif;
+            --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             --font-mono: 'JetBrains Mono', monospace;
         }
 
-        /* Base Resets */
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
-        
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             background-color: var(--bg-color);
             color: var(--text-primary);
             font-family: var(--font-main);
-            overflow-x: hidden;
             line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
         }
 
         /* Custom Scrollbar */
@@ -50,17 +60,17 @@
             width: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: #080710;
+            background: #080b11;
         }
         ::-webkit-scrollbar-thumb {
-            background: #27272a;
+            background: #1e293b;
             border-radius: 4px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #3f3f46;
+            background: #334155;
         }
 
-        /* Glowing background decorations */
+        /* Ambient Glowing Background Orbs */
         .glowing-orbs {
             position: absolute;
             top: 0;
@@ -68,7 +78,7 @@
             transform: translateX(-50%);
             width: 100%;
             max-width: 1400px;
-            height: 600px;
+            height: 900px;
             pointer-events: none;
             overflow: hidden;
             z-index: 0;
@@ -77,32 +87,31 @@
             position: absolute;
             border-radius: 50%;
             filter: blur(140px);
-            opacity: 0.3;
-            mix-blend-mode: screen;
-            animation: floatOrb 12s infinite alternate ease-in-out;
+            opacity: 0.25;
+            animation: floatOrb 14s infinite alternate ease-in-out;
         }
         .orb-1 {
-            background: #6366f1;
-            width: 350px;
-            height: 350px;
+            background: #06b6d4;
+            width: 450px;
+            height: 450px;
             top: -100px;
             left: 10%;
         }
         .orb-2 {
-            background: #ff9900; /* AWS Orange Glow */
-            width: 400px;
-            height: 400px;
-            top: -50px;
-            right: 10%;
-            animation-delay: -4s;
+            background: #3b82f6;
+            width: 500px;
+            height: 500px;
+            top: 150px;
+            right: 5%;
+            animation-delay: -5s;
         }
         .orb-3 {
-            background: #06b6d4;
-            width: 300px;
-            height: 300px;
-            top: 250px;
-            left: 40%;
-            animation-delay: -8s;
+            background: #ff9900;
+            width: 350px;
+            height: 350px;
+            top: 500px;
+            left: 35%;
+            animation-delay: -9s;
         }
 
         @keyframes floatOrb {
@@ -110,1309 +119,1565 @@
             100% { transform: translateY(40px) scale(1.1); }
         }
 
-        /* Container & Navigation */
+        /* Utility Classes */
+        .gradient-text {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
         .container {
-            max-width: 1200px;
+            max-width: 1240px;
             margin: 0 auto;
             padding: 0 24px;
             position: relative;
             z-index: 1;
         }
 
-        header {
+        /* ==========================================================================
+           2. STICKY NAVBAR
+           ========================================================================== */
+        header.navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(8, 11, 17, 0.82);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            height: 72px;
             display: flex;
+            align-items: center;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            align-items: center;
             justify-content: space-between;
-            align-items: center;
-            padding: 24px 0;
-            border-bottom: 1px solid var(--border-color);
+            width: 100%;
         }
 
-        .logo {
+        .brand-logo {
             display: flex;
             align-items: center;
-            gap: 10px;
-            font-size: 1.5rem;
-            font-weight: 800;
-            background: var(--primary-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            gap: 12px;
             text-decoration: none;
-            letter-spacing: -0.5px;
+            cursor: pointer;
         }
 
-        .logo svg {
-            fill: url(#logoGradient);
-            width: 28px;
-            height: 28px;
+        .brand-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 14px rgba(6, 182, 212, 0.35);
+        }
+
+        .brand-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
+        }
+
+        .brand-name {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: #ffffff;
         }
 
         .nav-links {
             display: flex;
-            gap: 32px;
             align-items: center;
+            gap: 32px;
+            list-style: none;
         }
 
-        .nav-links a {
+        .nav-link {
             color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             font-weight: 500;
+            text-decoration: none;
             transition: color 0.2s ease;
         }
 
-        .nav-links a:hover {
-            color: var(--text-primary);
+        .nav-link:hover {
+            color: #ffffff;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
         }
 
         .btn {
-            background: var(--text-primary);
-            color: var(--bg-color);
-            padding: 10px 20px;
-            border-radius: 8px;
-            font-weight: 600;
-            text-decoration: none;
-            font-size: 0.9rem;
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-            border: 1px solid transparent;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
             cursor: pointer;
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(255, 255, 255, 0.15);
+            transition: all 0.2s ease;
+            border: none;
+            text-decoration: none;
         }
 
         .btn-outline {
-            background: transparent;
+            background: rgba(255, 255, 255, 0.03);
             color: var(--text-primary);
-            border: 1px solid var(--border-color);
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .btn-outline:hover {
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(255, 255, 255, 0.08);
             border-color: rgba(255, 255, 255, 0.2);
-            box-shadow: none;
         }
 
-        .btn-gradient {
+        .btn-primary {
             background: var(--primary-gradient);
-            color: white;
-            box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3);
-        }
-        
-        .btn-gradient:hover {
-            box-shadow: 0 6px 20px rgba(168, 85, 247, 0.5);
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
         }
 
-        .btn-aws {
-            background: var(--aws-gradient);
-            color: #0c0800;
-            box-shadow: 0 4px 15px rgba(255, 153, 0, 0.2);
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(6, 182, 212, 0.45);
         }
 
-        .btn-aws:hover {
-            box-shadow: 0 6px 20px rgba(255, 153, 0, 0.4);
-        }
-
-        /* Hero Section */
-        .hero {
-            text-align: center;
-            padding: 100px 0 60px 0;
-        }
-
-        .badge-live {
-            background: rgba(255, 153, 0, 0.08);
-            border: 1px solid rgba(255, 153, 0, 0.2);
-            color: #ffd085;
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            margin-bottom: 24px;
-        }
-        
-        .badge-live .pulse-dot {
-            width: 8px;
-            height: 8px;
-            background-color: #ff9900;
-            border-radius: 50%;
-            animation: pulseDot 1.5s infinite;
-        }
-
-        @keyframes pulseDot {
-            0% { transform: scale(0.9); opacity: 0.6; }
-            50% { transform: scale(1.2); opacity: 1; }
-            100% { transform: scale(0.9); opacity: 0.6; }
-        }
-
-        .hero h1 {
-            font-size: 4rem;
-            font-weight: 800;
-            line-height: 1.15;
-            letter-spacing: -2px;
-            margin-bottom: 24px;
-            background: linear-gradient(to right, #ffffff 40%, #e2e8f0 70%, #94a3b8 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        
-        .hero h1 span {
-            background: var(--primary-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero p {
-            font-size: 1.25rem;
-            color: var(--text-secondary);
-            max-width: 750px;
-            margin: 0 auto 40px auto;
-            line-height: 1.7;
-        }
-
-        .hero-actions {
-            display: flex;
-            justify-content: center;
-            gap: 16px;
-        }
-
-        /* Interactive Playground Section */
-        .playground-section {
-            padding: 40px 0 80px 0;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 2.2rem;
-            font-weight: 700;
-            margin-bottom: 16px;
-            letter-spacing: -0.5px;
-        }
-        
-        .section-subtitle {
-            text-align: center;
-            color: var(--text-secondary);
-            max-width: 600px;
-            margin: 0 auto 48px auto;
-            font-size: 1.1rem;
-        }
-
-        .playground {
-            background: rgba(10, 9, 18, 0.6);
-            border: 1px solid var(--border-color);
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-            backdrop-filter: blur(20px);
+        /* ==========================================================================
+           3. HERO SECTION
+           ========================================================================== */
+        .hero-section {
+            padding: 80px 0 60px 0;
             display: grid;
-            grid-template-columns: 1fr 1fr;
-        }
-
-        @media (max-width: 900px) {
-            .hero h1 { font-size: 2.8rem; }
-            .playground { grid-template-columns: 1fr; }
-        }
-
-        /* Left Side: Playground Controller */
-        .pg-control {
-            padding: 32px;
-            border-right: 1px solid var(--border-color);
-        }
-
-        .tab-buttons {
-            display: flex;
-            background: rgba(255,255,255,0.03);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 4px;
-            margin-bottom: 24px;
-        }
-
-        .tab-btn {
-            flex: 1;
-            background: transparent;
-            border: none;
-            color: var(--text-secondary);
-            padding: 12px;
-            font-family: var(--font-main);
-            font-size: 0.9rem;
-            font-weight: 600;
-            cursor: pointer;
-            border-radius: 8px;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-
-        .tab-btn.active {
-            background: rgba(255,255,255,0.08);
-            color: var(--text-primary);
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-        }
-
-        .doc-meta {
-            background: rgba(255,255,255,0.01);
-            border: 1px dashed var(--border-color);
-            border-radius: 12px;
-            padding: 16px;
-            margin-bottom: 24px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .doc-meta svg {
-            color: #a855f7;
-            width: 24px;
-            height: 24px;
-        }
-
-        .doc-meta-info h4 {
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: var(--text-primary);
-        }
-
-        .doc-meta-info p {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-        }
-
-        .question-list-title {
-            font-size: 0.85rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--text-muted);
-            margin-bottom: 12px;
-        }
-
-        .question-option {
-            background: var(--panel-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 12px 16px;
-            margin-bottom: 10px;
-            cursor: pointer;
-            text-align: left;
-            width: 100%;
-            color: var(--text-secondary);
-            font-family: var(--font-main);
-            font-size: 0.88rem;
-            font-weight: 500;
-            transition: all 0.2s ease;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .question-option:hover {
-            background: var(--panel-bg-hover);
-            border-color: var(--border-color-glow);
-            color: var(--text-primary);
-            transform: translateX(4px);
-        }
-
-        .question-option::after {
-            content: '→';
-            opacity: 0;
-            transition: opacity 0.2s ease;
-            color: #a855f7;
-        }
-
-        .question-option:hover::after {
-            opacity: 1;
-        }
-
-        /* Right Side: RAG Pipeline Console Visualizer */
-        .pg-console {
-            background: #040308;
-            padding: 32px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            min-height: 480px;
-        }
-
-        .console-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-            padding-bottom: 16px;
-            margin-bottom: 16px;
-        }
-
-        .console-dots {
-            display: flex;
-            gap: 6px;
-        }
-
-        .console-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: #ef4444;
-        }
-        .console-dot:nth-child(2) { background: #eab308; }
-        .console-dot:nth-child(3) { background: #22c55e; }
-
-        .console-badge {
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            background: rgba(255, 153, 0, 0.1);
-            color: #ffb74d;
-            padding: 4px 8px;
-            border-radius: 4px;
-            border: 1px solid rgba(255, 153, 0, 0.2);
-        }
-
-        .console-body {
-            flex-grow: 1;
-            font-family: var(--font-mono);
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            overflow-y: auto;
-            margin-bottom: 16px;
-        }
-
-        .console-welcome {
-            color: var(--text-muted);
-            margin-top: 60px;
-            text-align: center;
-        }
-
-        .console-welcome svg {
-            width: 48px;
-            height: 48px;
-            color: var(--text-muted);
-            margin-bottom: 16px;
-            opacity: 0.5;
-        }
-
-        .console-step {
-            margin-bottom: 14px;
-            line-height: 1.5;
-            animation: fadeIn 0.3s forwards;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(5px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .console-step-head {
-            color: #ffd085;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 4px;
-        }
-
-        .console-step-body {
-            color: var(--text-secondary);
-            padding-left: 20px;
-            border-left: 1px solid rgba(255,255,255,0.05);
-            margin-left: 8px;
-        }
-
-        .console-success {
-            color: #4ade80;
-        }
-
-        .retrieved-chunk {
-            font-size: 0.75rem;
-            background: rgba(255,255,255,0.02);
-            border: 1px solid rgba(255,255,255,0.05);
-            border-radius: 6px;
-            padding: 8px;
-            margin-top: 6px;
-            color: #94a3b8;
-        }
-
-        .console-answer {
-            background: rgba(255, 153, 0, 0.03);
-            border: 1px solid rgba(255, 153, 0, 0.15);
-            border-radius: 8px;
-            padding: 16px;
-            color: var(--text-primary);
-            margin-top: 12px;
-            line-height: 1.6;
-        }
-
-        .console-answer strong {
-            color: #ffa726;
-        }
-
-        /* AWS Cloud Architecture Section */
-        .aws-section {
-            padding: 80px 0;
-            border-top: 1px solid var(--border-color);
-            background: radial-gradient(circle at 80% 20%, rgba(255, 153, 0, 0.03) 0%, transparent 50%);
-        }
-
-        .aws-badge {
-            background: rgba(255, 153, 0, 0.1);
-            color: #ff9900;
-            border: 1px solid rgba(255, 153, 0, 0.2);
-            padding: 4px 10px;
-            border-radius: 4px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            display: inline-block;
-            margin-bottom: 16px;
-            text-transform: uppercase;
-        }
-
-        /* Solutions / Core Industry Problems */
-        .industries-section {
-            padding: 80px 0;
-            border-top: 1px solid var(--border-color);
-        }
-
-        .industries-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 32px;
-        }
-
-        @media (max-width: 800px) {
-            .industries-grid { grid-template-columns: 1fr; }
-        }
-
-        .industry-card {
-            background: var(--panel-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 18px;
-            padding: 40px;
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .industry-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, transparent 100%);
-            pointer-events: none;
-        }
-
-        .industry-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--border-color-glow);
-            box-shadow: 0 12px 30px rgba(99, 102, 241, 0.08);
-        }
-
-        .card-icon {
-            width: 56px;
-            height: 56px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 24px;
-        }
-
-        .industry-card:nth-child(1) .card-icon {
-            background: rgba(6, 182, 212, 0.1);
-            color: #06b6d4;
-            border: 1px solid rgba(6, 182, 212, 0.2);
-        }
-
-        .industry-card:nth-child(2) .card-icon {
-            background: rgba(168, 85, 247, 0.1);
-            color: #a855f7;
-            border: 1px solid rgba(168, 85, 247, 0.2);
-        }
-
-        .industry-card h3 {
-            font-size: 1.6rem;
-            font-weight: 700;
-            margin-bottom: 16px;
-            letter-spacing: -0.3px;
-        }
-
-        .problem-tag {
-            background: rgba(239, 68, 68, 0.06);
-            border: 1px solid rgba(239, 68, 68, 0.15);
-            color: #f87171;
-            padding: 4px 10px;
-            border-radius: 6px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            display: inline-block;
-            margin-bottom: 16px;
-        }
-
-        .solution-tag {
-            background: rgba(34, 197, 94, 0.06);
-            border: 1px solid rgba(34, 197, 94, 0.15);
-            color: #4ade80;
-            padding: 4px 10px;
-            border-radius: 6px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            display: inline-block;
-            margin-bottom: 16px;
-        }
-
-        .industry-list {
-            list-style: none;
-            margin-top: 16px;
-        }
-
-        .industry-list li {
-            position: relative;
-            padding-left: 24px;
-            margin-bottom: 12px;
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-        }
-
-        .industry-list li::before {
-            content: '✓';
-            position: absolute;
-            left: 0;
-            color: #10b981;
-            font-weight: bold;
-        }
-
-        .industry-card:nth-child(1) .industry-list li::before {
-            color: #06b6d4;
-        }
-
-        .industry-card:nth-child(2) .industry-list li::before {
-            color: #a855f7;
-        }
-
-        /* Technology & Infrastructure Section */
-        .tech-section {
-            padding: 80px 0;
-            border-top: 1px solid var(--border-color);
-        }
-
-        .tech-grid {
-            display: grid;
-            grid-template-columns: 1fr 1.2fr;
+            grid-template-columns: 1.05fr 0.95fr;
             gap: 48px;
             align-items: center;
         }
 
-        @media (max-width: 900px) {
-            .tech-grid { grid-template-columns: 1fr; }
-        }
-
-        .tech-info h3 {
-            font-size: 2rem;
-            font-weight: 700;
-            margin-bottom: 20px;
-            letter-spacing: -0.5px;
-        }
-
-        .tech-info p {
-            color: var(--text-secondary);
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(6, 182, 212, 0.08);
+            border: 1px solid rgba(6, 182, 212, 0.22);
+            padding: 6px 14px;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #06b6d4;
             margin-bottom: 24px;
-            font-size: 1.05rem;
         }
 
-        .tech-list {
+        .hero-badge .pulse {
+            width: 8px;
+            height: 8px;
+            background-color: #06b6d4;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #06b6d4;
+            animation: pulseGlow 1.8s infinite ease-in-out;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(0.9); opacity: 0.5; }
+            50% { transform: scale(1.25); opacity: 1; }
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.12;
+            letter-spacing: -1.8px;
+            color: #ffffff;
+            margin-bottom: 24px;
+        }
+
+        .hero-description {
+            font-size: 1.15rem;
+            line-height: 1.65;
+            color: var(--text-secondary);
+            margin-bottom: 36px;
+            max-width: 580px;
+        }
+
+        .hero-ctas {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+
+        .hero-metrics-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding-top: 24px;
+        }
+
+        .metric-item .metric-num {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #ffffff;
+            font-family: var(--font-mono);
+        }
+
+        .metric-item .metric-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
+
+        /* Hero Mac Mockup */
+        .mac-window-wrapper {
+            position: relative;
+        }
+
+        .mac-window-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.15) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .mac-window {
+            background-color: #0b0f19;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 460px;
+        }
+
+        .mac-header {
+            height: 42px;
+            background-color: #080b11;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            position: relative;
+        }
+
+        .mac-dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .mac-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+        }
+        .mac-dot.red { background-color: #ef4444; }
+        .mac-dot.yellow { background-color: #eab308; }
+        .mac-dot.green { background-color: #22c55e; }
+
+        .mac-title {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+        }
+
+        .mac-body {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+        }
+
+        .mac-sidebar {
+            width: 52px;
+            background-color: #080b11;
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 16px 0;
+            gap: 16px;
+        }
+
+        .sidebar-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .sidebar-icon.active {
+            background: var(--primary-gradient);
+        }
+
+        .mac-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 16px;
+            overflow-y: auto;
+        }
+
+        .chat-msg {
+            margin-bottom: 14px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-msg.user {
+            align-items: flex-end;
+        }
+
+        .chat-msg.user .bubble {
+            background-color: #1e293b;
+            color: #f1f5f9;
+            border-radius: 12px 12px 2px 12px;
+            padding: 10px 14px;
+            font-size: 0.85rem;
+            max-width: 88%;
+        }
+
+        .chat-msg.bot {
+            align-items: flex-start;
+        }
+
+        .chat-msg.bot .bubble {
+            background-color: #0f172a;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: #cbd5e1;
+            border-radius: 12px 12px 12px 2px;
+            padding: 12px 16px;
+            font-size: 0.85rem;
+            max-width: 95%;
+            line-height: 1.5;
+        }
+
+        .chat-msg.bot strong {
+            color: #38bdf8;
+        }
+
+        .retrieval-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.75rem;
+            color: #06b6d4;
+            font-family: var(--font-mono);
+            margin: 8px 0;
+            background: rgba(6, 182, 212, 0.08);
+            padding: 4px 10px;
+            border-radius: 6px;
+            border: 1px solid rgba(6, 182, 212, 0.15);
+        }
+
+        .spinner-small {
+            width: 12px;
+            height: 12px;
+            border: 2px solid rgba(6, 182, 212, 0.2);
+            border-top: 2px solid #06b6d4;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        .sources-row {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .source-pill {
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            color: #38bdf8;
+            font-size: 0.72rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: var(--font-mono);
+        }
+
+        /* ==========================================================================
+           4. INTERACTIVE PLAYGROUND SECTION
+           ========================================================================== */
+        .playground-section {
+            padding: 90px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 56px auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: #ffffff;
+            margin-bottom: 14px;
+        }
+
+        .section-subtitle {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+        }
+
+        .playground-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 32px;
+            background: rgba(15, 23, 42, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 32px;
+            backdrop-filter: blur(16px);
+        }
+
+        .pg-tabs {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .pg-tab-btn {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 18px 20px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .pg-tab-btn:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        .pg-tab-btn.active {
+            background: rgba(6, 182, 212, 0.08);
+            border-color: rgba(6, 182, 212, 0.3);
+            box-shadow: 0 4px 20px rgba(6, 182, 212, 0.1);
+        }
+
+        .pg-tab-btn .tab-badge {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #06b6d4;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .pg-tab-btn .tab-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .pg-tab-btn .tab-desc {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+
+        .pg-display-terminal {
+            background: #0b0f19;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 14px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 380px;
+        }
+
+        .term-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 14px;
+            margin-bottom: 20px;
+        }
+
+        .term-status {
+            font-size: 0.75rem;
+            font-family: var(--font-mono);
+            color: #22c55e;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .term-status .dot {
+            width: 8px;
+            height: 8px;
+            background-color: #22c55e;
+            border-radius: 50%;
+        }
+
+        .term-query {
+            background: #1e293b;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            color: #f8fafc;
+            margin-bottom: 16px;
+            border-left: 3px solid #06b6d4;
+        }
+
+        .term-response {
+            font-size: 0.88rem;
+            line-height: 1.65;
+            color: #cbd5e1;
+            flex: 1;
+        }
+
+        .term-response strong {
+            color: #38bdf8;
+        }
+
+        .term-sources-box {
+            margin-top: 20px;
+            padding-top: 14px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.08);
+        }
+
+        /* ==========================================================================
+           5. ENTERPRISE CAPABILITIES GRID
+           ========================================================================== */
+        .capabilities-section {
+            padding: 90px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .feature-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 16px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--panel-border-hover);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .card-icon.cyan { background: rgba(6, 182, 212, 0.1); color: #06b6d4; border: 1px solid rgba(6, 182, 212, 0.2); }
+        .card-icon.blue { background: rgba(59, 130, 246, 0.1); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.2); }
+        .card-icon.emerald { background: rgba(16, 185, 129, 0.1); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.2); }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+
+        .card-text {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 24px;
+            flex: 1;
+        }
+
+        .card-code-preview {
+            background: #0b0f19;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: #38bdf8;
+        }
+
+        /* ==========================================================================
+           6. ARCHITECTURE & CLOUD STACK
+           ========================================================================== */
+        .arch-section {
+            padding: 90px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            background: radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.05) 0%, transparent 70%);
+        }
+
+        .arch-box {
+            background: rgba(11, 15, 25, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .arch-tech-stack {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 16px;
         }
 
-        .tech-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            background: rgba(255, 255, 255, 0.01);
-            border: 1px solid var(--border-color);
-            padding: 12px 16px;
+        .tech-pill {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
             border-radius: 10px;
+            padding: 14px 18px;
         }
 
-        .tech-item-name {
-            font-size: 0.9rem;
-            font-weight: 600;
+        .tech-pill h4 {
+            font-size: 0.92rem;
+            color: #ffffff;
+            font-weight: 700;
+            margin-bottom: 4px;
         }
-        
-        .tech-item-desc {
-            font-size: 0.75rem;
+
+        .tech-pill p {
+            font-size: 0.78rem;
             color: var(--text-muted);
         }
 
-        /* Flow Diagram styling */
-        .flow-diagram {
-            background: rgba(10, 9, 18, 0.4);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 32px;
-            display: flex;
-            flex-direction: column;
+        /* ==========================================================================
+           7. HOW IT WORKS
+           ========================================================================== */
+        .how-section {
+            padding: 90px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .steps-wrapper {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
             gap: 20px;
-        }
-
-        .flow-step {
-            display: flex;
-            align-items: center;
-            gap: 16px;
             position: relative;
         }
 
-        .flow-step:not(:last-child)::after {
-            content: '';
-            position: absolute;
-            left: 20px;
-            top: 40px;
-            width: 2px;
-            height: 20px;
-            background: linear-gradient(to bottom, #ff9900, transparent);
+        .step-card {
+            background: rgba(15, 23, 42, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 14px;
+            padding: 28px 20px;
+            text-align: center;
         }
 
-        .flow-number {
-            width: 40px;
-            height: 40px;
+        .step-num {
+            width: 44px;
+            height: 44px;
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--border-color);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            background: #0b0f19;
+            border: 2px solid rgba(6, 182, 212, 0.3);
+            color: #06b6d4;
+            font-weight: 800;
             font-family: var(--font-mono);
-            font-weight: 600;
-            color: #ffd085;
-            flex-shrink: 0;
-        }
-
-        .flow-content h4 {
-            font-size: 0.95rem;
-            font-weight: 600;
-            margin-bottom: 2px;
-        }
-
-        .flow-content p {
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-        }
-
-        /* Beta Signup Form Styling */
-        .beta-section {
-            padding: 80px 0;
-            border-top: 1px solid var(--border-color);
-            text-align: center;
-        }
-
-        .beta-box {
-            background: linear-gradient(180deg, rgba(255,153,0,0.05) 0%, rgba(10,9,18,0.2) 100%);
-            border: 1px solid rgba(255, 153, 0, 0.15);
-            border-radius: 24px;
-            padding: 60px 40px;
-            max-width: 700px;
-            margin: 0 auto;
-        }
-
-        .beta-box h2 {
-            font-size: 2.2rem;
-            font-weight: 800;
-            margin-bottom: 12px;
-            letter-spacing: -0.5px;
-        }
-
-        .beta-box p {
-            color: var(--text-secondary);
-            margin-bottom: 32px;
-        }
-
-        .form-group {
-            display: flex;
-            gap: 12px;
-            max-width: 500px;
-            margin: 0 auto;
-        }
-
-        .form-input {
-            flex-grow: 1;
-            background: rgba(0,0,0,0.4);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 14px 20px;
-            color: white;
-            font-family: var(--font-main);
-            font-size: 0.95rem;
-            outline: none;
-            transition: border-color 0.2s ease;
-        }
-
-        .form-input:focus {
-            border-color: #ff9900;
-        }
-
-        @media (max-width: 600px) {
-            .form-group { flex-direction: column; }
-        }
-
-        /* Founder Section */
-        .founder-section {
-            padding: 80px 0;
-            border-top: 1px solid var(--border-color);
-            text-align: center;
-        }
-
-        .founder-card {
-            background: var(--panel-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 20px;
-            max-width: 500px;
-            margin: 0 auto;
-            padding: 40px;
-            position: relative;
-        }
-
-        .founder-avatar {
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            background: var(--primary-gradient);
-            margin: 0 auto 24px auto;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2.2rem;
-            font-weight: 800;
-            color: white;
-            box-shadow: 0 8px 24px rgba(168, 85, 247, 0.3);
+            margin: 0 auto 18px auto;
         }
 
-        .founder-card h3 {
-            font-size: 1.5rem;
+        .step-title {
+            font-size: 1.05rem;
             font-weight: 700;
-            margin-bottom: 6px;
+            color: #ffffff;
+            margin-bottom: 8px;
         }
 
-        .founder-card p.title {
-            color: #d8b4fe;
-            font-size: 0.9rem;
-            font-weight: 600;
+        .step-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* ==========================================================================
+           8. STAKEHOLDER / INCUBATOR / CLOUD CREDIT IMPACT SECTION
+           ========================================================================== */
+        .stakeholder-section {
+            padding: 90px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .stakeholder-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .stakeholder-card {
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 30px;
+            position: relative;
+        }
+
+        .stakeholder-tag {
+            font-size: 0.72rem;
+            font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 1px;
+            color: #06b6d4;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .stakeholder-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+
+        .stakeholder-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .stakeholder-list li {
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .stakeholder-list li::before {
+            content: "✓";
+            color: #06b6d4;
+            font-weight: bold;
+        }
+
+        /* ==========================================================================
+           9. CTA BANNER
+           ========================================================================== */
+        .cta-section {
+            padding: 80px 0;
+        }
+
+        .cta-card {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.12) 0%, rgba(59, 130, 246, 0.12) 100%),
+                        linear-gradient(180deg, #0b0f19 0%, #080b11 100%);
+            border: 1px solid rgba(6, 182, 212, 0.25);
+            border-radius: 24px;
+            padding: 60px 40px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .cta-title {
+            font-size: 2.4rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: #ffffff;
             margin-bottom: 16px;
         }
 
-        .founder-card p.bio {
+        .cta-subtitle {
+            font-size: 1.1rem;
             color: var(--text-secondary);
-            font-size: 0.95rem;
+            max-width: 600px;
+            margin: 0 auto 36px auto;
+        }
+
+        /* ==========================================================================
+           10. FOOTER
+           ========================================================================== */
+        footer.site-footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            background: #06080c;
+            padding: 60px 0 30px 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 48px;
+        }
+
+        .footer-col.brand h3 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+
+        .footer-col p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
             line-height: 1.6;
         }
 
-        /* Footer */
-        footer {
-            border-top: 1px solid var(--border-color);
-            padding: 48px 0;
-            text-align: center;
-            background: rgba(4, 3, 8, 0.5);
-        }
-
-        .footer-logo {
-            font-size: 1.3rem;
-            font-weight: 800;
-            background: var(--primary-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 16px;
-            display: inline-block;
-        }
-
-        footer p {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 24px;
-            margin-bottom: 24px;
-        }
-
-        .footer-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
+        .footer-col h4 {
             font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #cbd5e1;
+            margin-bottom: 16px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-col a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.88rem;
             transition: color 0.2s ease;
         }
 
-        .footer-links a:hover {
-            color: var(--text-primary);
+        .footer-col a:hover {
+            color: #ffffff;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            padding-top: 24px;
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        /* ==========================================================================
+           11. INTERACTIVE MODAL OVERLAY
+           ========================================================================== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-box {
+            background: #0c1017;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 480px;
+            padding: 36px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.8);
+            position: relative;
+            transform: translateY(20px);
+            transition: transform 0.25s ease;
+        }
+
+        .modal-overlay.active .modal-box {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            color: var(--text-secondary);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .modal-close:hover {
+            color: #ffffff;
+            background: rgba(255,255,255,0.12);
+        }
+
+        .modal-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .modal-subtitle {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-bottom: 6px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            background: #161e2e;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 12px 14px;
+            color: #ffffff;
+            font-family: var(--font-main);
+            font-size: 0.9rem;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #06b6d4;
+        }
+
+        /* ==========================================================================
+           12. RESPONSIVE BREAKPOINTS
+           ========================================================================== */
+        @media (max-width: 1024px) {
+            .hero-section {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+            }
+            .hero-description {
+                margin: 0 auto 36px auto;
+            }
+            .hero-ctas {
+                justify-content: center;
+            }
+            .playground-grid {
+                grid-template-columns: 1fr;
+            }
+            .features-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .stakeholder-grid {
+                grid-template-columns: 1fr;
+            }
+            .arch-box {
+                grid-template-columns: 1fr;
+            }
+            .steps-wrapper {
+                grid-template-columns: 1fr 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .nav-links {
+                display: none;
+            }
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            .hero-ctas {
+                flex-direction: column;
+            }
+            .btn {
+                width: 100%;
+            }
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            .steps-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- Glowing Background Decorative Blobs -->
+    <!-- Ambient Glow Orbs -->
     <div class="glowing-orbs">
         <div class="orb orb-1"></div>
         <div class="orb orb-2"></div>
         <div class="orb orb-3"></div>
     </div>
 
-    <!-- Main Navigation -->
-    <div class="container">
-        <header>
-            <a href="#" class="logo">
-                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#6366f1" />
-                            <stop offset="50%" stop-color="#a855f7" />
-                            <stop offset="100%" stop-color="#ec4899" />
-                        </linearGradient>
-                    </defs>
-                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                </svg>
-                Milvia.ai
+    <!-- Sticky Navbar -->
+    <header class="navbar">
+        <div class="container nav-wrapper">
+            <a href="#" class="brand-logo">
+                <div class="brand-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <span class="brand-name">Milvia.ai</span>
             </a>
-            <nav class="nav-links">
-                <a href="#playground">Live Demo</a>
-                <a href="#aws-architecture">AWS Architecture</a>
-                <a href="#solutions">Sectors</a>
-                <a href="#founder">Founder</a>
-                <a href="#beta" class="btn btn-aws">Apply for Beta</a>
-            </nav>
-        </header>
-    </div>
+
+            <ul class="nav-links">
+                <li><a href="#features" class="nav-link">Capabilities</a></li>
+                <li><a href="#demo" class="nav-link">Interactive Demo</a></li>
+                <li><a href="#architecture" class="nav-link">Cloud Stack</a></li>
+                <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+                <li><a href="#impact" class="nav-link">Stakeholders & Grants</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button onclick="openModal('Sign In')" class="btn btn-outline">Sign In</button>
+                <button onclick="openModal('Request Pilot / Cloud Demo')" class="btn btn-primary">Launch Agent →</button>
+            </div>
+        </div>
+    </header>
 
     <!-- Hero Section -->
-    <section class="container">
-        <div class="hero">
-            <div class="badge-live">
-                <div class="pulse-dot"></div>
-                Powered by AWS Cloud-Native Infrastructure
+    <section class="container hero-section">
+        <div class="hero-left">
+            <div class="hero-badge">
+                <span class="pulse"></span>
+                <span>Industrial AI Agents • SAP ERP + OPC UA Telemetry</span>
             </div>
-            <h1>Document Intelligence for <br><span>Energy Utilities & Financial Audit</span></h1>
-            <p>
-                Milvia.ai is an enterprise-grade RAG platform built on AWS. We translate massive, complex compliance frameworks into semantic, structured insights for Power & Utility boards and Chartered Accounting practitioners.
+
+            <h1 class="hero-title">
+                Industry Intelligence. <br>
+                <span class="gradient-text">Let AI Agents Understand Your Plant.</span>
+            </h1>
+
+            <p class="hero-description">
+                Connect factory floor telemetries, SAP ERP work orders, OEM equipment manuals, and Permit-to-Work safety SOPs into zero-hallucination, page-cited AI agents in seconds.
             </p>
-            <div class="hero-actions">
-                <a href="#playground" class="btn btn-gradient">Try Live Demo</a>
-                <a href="#aws-architecture" class="btn btn-outline">Scale on AWS</a>
+
+            <div class="hero-ctas">
+                <button onclick="openModal('Launch Factory Agent')" class="btn btn-primary" style="padding: 14px 28px; font-size: 1rem;">
+                    Launch Factory Agent →
+                </button>
+                <a href="#demo" class="btn btn-outline" style="padding: 14px 28px; font-size: 1rem;">
+                    Explore Interactive Demo
+                </a>
+            </div>
+
+            <div class="hero-metrics-row">
+                <div class="metric-item">
+                    <div class="metric-num">0%</div>
+                    <div class="metric-label">Hallucination Guardrail</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-num">99.4%</div>
+                    <div class="metric-label">Citation Precision</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-num">OPC / SAP</div>
+                    <div class="metric-label">Native Protocol Ready</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mac Window Mockup -->
+        <div class="mac-window-wrapper">
+            <div class="mac-window">
+                <div class="mac-header">
+                    <div class="mac-dots">
+                        <span class="mac-dot red"></span>
+                        <span class="mac-dot yellow"></span>
+                        <span class="mac-dot green"></span>
+                    </div>
+                    <div class="mac-title">industrial-agent (OPC UA + SAP Active)</div>
+                </div>
+
+                <div class="mac-body">
+                    <div class="mac-sidebar">
+                        <div class="sidebar-icon active"></div>
+                        <div class="sidebar-icon"></div>
+                        <div class="sidebar-icon"></div>
+                    </div>
+
+                    <div class="mac-content">
+                        <div class="chat-msg user">
+                            <div class="bubble">
+                                Turbine #4 vibration alert triggered. Check live telemetry, SAP stock for bearings, and OEM torque limits.
+                            </div>
+                        </div>
+
+                        <div class="retrieval-indicator">
+                            <div class="spinner-small"></div>
+                            <span>OPC UA Telemetry Read → SAP MM Query → Milvus Hybrid RAG...</span>
+                        </div>
+
+                        <div class="chat-msg bot">
+                            <div class="bubble">
+                                Turbine #4 vibration is elevated at <strong>4.8 mm/s</strong> (threshold: 3.5 mm/s). SAP records confirm <strong>14 units</strong> of replacement bearing BRG-6210-2RS in Warehouse 1000. Per Siemens OEM Manual Page 84, housing bolts must be torqued to <strong>120 Nm</strong>.
+                                
+                                <div class="sources-row">
+                                    <span class="source-pill">OPC UA • Live Telemetry</span>
+                                    <span class="source-pill">SAP MM • Warehouse 1000</span>
+                                    <span class="source-pill">Siemens-SOP.pdf • Page 84</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Live RAG Interactive Playground -->
-    <section id="playground" class="container playground-section">
-        <h2 class="section-title">Experience the RAG Engine</h2>
-        <p class="section-subtitle">Select a target industry document and trigger a semantic query. See the underlying ingestion, search, and generation steps run in real time.</p>
-        
-        <div class="playground">
-            <!-- Left Panel -->
-            <div class="pg-control">
-                <div class="tab-buttons">
-                    <button class="tab-btn active" id="tab-audit" onclick="selectTab('audit')">
-                        <svg style="width:16px;height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-                        Audit & Tax (CA)
+    <!-- Interactive Playground Section -->
+    <section id="demo" class="playground-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Interactive <span class="gradient-text">Industrial Demo</span></h2>
+                <p class="section-subtitle">Click below to simulate how Milvia.ai handles real industrial plant operations, maintenance audits, and SAP enterprise queries.</p>
+            </div>
+
+            <div class="playground-grid">
+                <div class="pg-tabs">
+                    <button class="pg-tab-btn active" onclick="switchDemo(0)">
+                        <span class="tab-badge">SCENARIO 01</span>
+                        <div class="tab-title">Plant Telemetry & Stock Check</div>
+                        <div class="tab-desc">OPC UA live sensor read + SAP ERP bearing inventory query</div>
                     </button>
-                    <button class="tab-btn" id="tab-utility" onclick="selectTab('utility')">
-                        <svg style="width:16px;height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                        Power & Utilities
+
+                    <button class="pg-tab-btn" onclick="switchDemo(1)">
+                        <span class="tab-badge">SCENARIO 02</span>
+                        <div class="tab-title">PTW Safety Compliance Audit</div>
+                        <div class="tab-desc">High-voltage switchgear permit verification against OEM SOPs</div>
+                    </button>
+
+                    <button class="pg-tab-btn" onclick="switchDemo(2)">
+                        <span class="tab-badge">SCENARIO 03</span>
+                        <div class="tab-title">Financial & Vendor Procurement Audit</div>
+                        <div class="tab-desc">Valve pricing contract variance vs SAP Purchase Order #4500912</div>
                     </button>
                 </div>
 
-                <div class="doc-meta">
-                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-                    <div class="doc-meta-info">
-                        <h4 id="doc-title">CA_Audit_Form_3CD_Compliance.pdf</h4>
-                        <p id="doc-details">Parsed with PyMuPDF • 18 Pages • Block-chunked with overlap</p>
+                <div class="pg-display-terminal">
+                    <div class="term-header">
+                        <span class="term-status"><span class="dot"></span> AGENT ACTIVE: MILVIA DENSE-SPARSE ENGINE</span>
+                        <span style="font-size: 0.75rem; color: var(--text-muted); font-family: var(--font-mono);">LATENCY: 142ms</span>
                     </div>
-                </div>
 
-                <div class="question-list-title">Select a query to test the pipeline:</div>
-                <div id="questions-container">
-                    <!-- Questions will be loaded by javascript -->
-                </div>
-            </div>
-
-            <!-- Right Panel: Console Visualizer -->
-            <div class="pg-console">
-                <div class="console-header">
-                    <div class="console-dots">
-                        <div class="console-dot"></div>
-                        <div class="console-dot"></div>
-                        <div class="console-dot"></div>
+                    <div id="demo-query" class="term-query">
+                        "Turbine #4 vibration alert triggered. Check live telemetry, SAP stock for bearings, and OEM torque limits."
                     </div>
-                    <div class="console-badge">AWS-COMPUTE INFERENCE</div>
-                </div>
 
-                <div class="console-body" id="console-output">
-                    <div class="console-welcome">
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 00-2 2z"></path></svg>
-                        <p>Select a question on the left to trace the pipeline execution...</p>
+                    <div id="demo-response" class="term-response">
+                        Turbine #4 vibration is currently elevated at <strong>4.8 mm/s</strong> (threshold: 3.5 mm/s). SAP MM confirms <strong>14 units</strong> of replacement bearing BRG-6210-2RS in stock at Warehouse 1000. Per Siemens SOP Page 84, housing bolts must be torqued to <strong>120 Nm</strong>.
+                    </div>
+
+                    <div class="term-sources-box">
+                        <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 8px; font-weight: 700; text-transform: uppercase;">Verified Sources & Grounding Metadata</div>
+                        <div id="demo-sources" class="sources-row">
+                            <span class="source-pill">OPC UA • Live Telemetry</span>
+                            <span class="source-pill">SAP MM • Warehouse 1000</span>
+                            <span class="source-pill">Siemens-SOP.pdf • Page 84</span>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- AWS Architecture -->
-    <section id="aws-architecture" class="container aws-section">
-        <div class="tech-grid">
-            <div class="tech-info">
-                <div class="aws-badge">AWS Partner Architecture</div>
-                <h3>Cloud-Native Compliance Scalability</h3>
-                <p>
-                    Milvia.ai is built to scale horizontally using decoupled cloud-native components. Moving from local environments to production leverages the high throughput of AWS services:
-                </p>
-                <div class="tech-list">
-                    <div class="tech-item">
-                        <div>
-                            <div class="tech-item-name">Amazon ECS & Fargate</div>
-                            <div class="tech-item-desc">Serverless FastAPI hosting</div>
-                        </div>
-                    </div>
-                    <div class="tech-item">
-                        <div>
-                            <div class="tech-item-name">AWS Lambda & S3</div>
-                            <div class="tech-item-desc">Event-driven PDF ingestion</div>
-                        </div>
-                    </div>
-                    <div class="tech-item">
-                        <div>
-                            <div class="tech-item-name">Milvus on AWS EC2</div>
-                            <div class="tech-item-desc">Accelerated vector queries</div>
-                        </div>
-                    </div>
-                    <div class="tech-item">
-                        <div>
-                            <div class="tech-item-name">AWS SageMaker</div>
-                            <div class="tech-item-desc">Custom compliance fine-tuning</div>
-                        </div>
-                    </div>
-                </div>
+    <!-- Capabilities Section -->
+    <section id="features" class="capabilities-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Enterprise <span class="gradient-text">Capabilities</span></h2>
+                <p class="section-subtitle">Purpose-built for zero-hallucination reliability across heavy industry, manufacturing, and energy infrastructure.</p>
             </div>
 
-            <!-- Architecture Diagram -->
-            <div class="flow-diagram">
-                <h4 style="margin-bottom: 10px; font-weight: 700; font-size: 1.1rem; color:#ff9900;">AWS End-to-End Execution Flow</h4>
-                
-                <div class="flow-step">
-                    <div class="flow-number">1</div>
-                    <div class="flow-content">
-                        <h4>Secure Storage (Amazon S3)</h4>
-                        <p>Sensitive documents are uploaded to encrypted S3 buckets, triggering processing events.</p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="card-icon cyan">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="3" width="20" height="14" rx="2"/>
+                            <line x1="8" y1="21" x2="16" y2="21"/>
+                            <line x1="12" y1="17" x2="12" y2="21"/>
+                        </svg>
                     </div>
-                </div>
-                
-                <div class="flow-step">
-                    <div class="flow-number">2</div>
-                    <div class="flow-content">
-                        <h4>Serverless Ingestion (AWS Lambda)</h4>
-                        <p>Triggered function executes PyMuPDF parsing and generates embeddings with zero persistent servers.</p>
+                    <h3 class="card-title">IT & OT Telemetry Orchestration</h3>
+                    <p class="card-text">Directly bridge live plant telemetry via OPC UA / Modbus protocols with enterprise SAP ERP Plant Maintenance and MM inventory modules.</p>
+                    <div class="card-code-preview">
+                        &gt; OPC UA: ns=2;s=Turbine4.Vib → 4.8mm/s<br>
+                        &gt; SAP MM: BRG-6210-2RS → 14 units
                     </div>
                 </div>
 
-                <div class="flow-step">
-                    <div class="flow-number">3</div>
-                    <div class="flow-content">
-                        <h4>Vector Indexing (EC2 / EBS)</h4>
-                        <p>Milvus runs on memory-optimized instances, ensuring sub-10ms similarity searches across millions of clauses.</p>
+                <div class="feature-card">
+                    <div class="card-icon blue">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                    </div>
+                    <h3 class="card-title">Structure-Aware Technical RAG</h3>
+                    <p class="card-text">Parse complex engineering tables, schematics, and section hierarchies with Docling parsing. Dense-sparse hybrid search re-ranked by cross-encoders.</p>
+                    <div class="card-code-preview">
+                        Dense Embeddings + BM25 Sparse<br>
+                        Matched: Siemens-SOP.pdf (99.4%)
                     </div>
                 </div>
 
-                <div class="flow-step">
-                    <div class="flow-number">4</div>
-                    <div class="flow-content">
-                        <h4>API Delivery (ECS + ALB)</h4>
-                        <p>FastAPI app serves frontend requests with auto-scaling to match peak tax audits or regulatory reporting cycles.</p>
+                <div class="feature-card">
+                    <div class="card-icon emerald">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    </div>
+                    <h3 class="card-title">Safety & PTW Permit Compliance</h3>
+                    <p class="card-text">Enforce read-only execution whitelists, prompt injection shielding, numerical precision verification, and automated Permit-to-Work safety checks.</p>
+                    <div class="card-code-preview">
+                        PTW Audit: High-Voltage Isolations<br>
+                        Status: APPROVED (100% SOP Grounded)
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Solutions / Core Industry Problems -->
-    <section id="solutions" class="container industries-section">
-        <h2 class="section-title">Solving Complex Industry Regulations</h2>
-        <p class="section-subtitle">General LLMs fail at granular regulatory context. Milvia.ai is specifically optimized for these intensive document domains.</p>
-        
-        <div class="industries-grid">
-            <!-- Card 1: Utilities -->
-            <div class="industry-card">
-                <div class="card-icon">
-                    <svg style="width:28px;height:28px;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                </div>
-                <div class="problem-tag">Domain: Power & Utilities</div>
-                <h3>Grid Codes & Tariff Adjustments</h3>
-                <p style="color:var(--text-secondary); margin-bottom: 20px;">
-                    Energy boards release tariff schedules that run into hundreds of pages. Engineers, billing compliance teams, and legal advisors must map rates, penalties, and banking laws continuously.
-                </p>
-                <ul class="industry-list">
-                    <li>Query solar net-metering banking limits and purchase terms</li>
-                    <li>Extract Power Factor incentive models and step-down billing rules</li>
-                    <li>Compare wheeling loss equations across EHV, HT, and LT levels</li>
-                    <li>Extract grid compliance clauses from state utility tariff reports</li>
-                </ul>
+    <!-- Cloud Architecture Section -->
+    <section id="architecture" class="arch-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Cloud-Native <span class="gradient-text">Production Stack</span></h2>
+                <p class="section-subtitle">Built on open-source vector infrastructure engineered for high throughput and enterprise security.</p>
             </div>
 
-            <!-- Card 2: CA & Audit -->
-            <div class="industry-card">
-                <div class="card-icon">
-                    <svg style="width:28px;height:28px;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 0-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+            <div class="arch-box">
+                <div>
+                    <h3 style="font-size: 1.8rem; font-weight: 800; color: #fff; margin-bottom: 16px;">Production Architecture</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 24px;">
+                        Milvia.ai decouples async document ingestion from real-time agent execution using Redis task queues, FastAPI endpoints, Milvus vector database indexing, and Docling structural document parsing.
+                    </p>
+                    <button onclick="openModal('Cloud Grant / Accelerator Deck')" class="btn btn-outline">
+                        Request Architecture & Credit Pitch Deck
+                    </button>
                 </div>
-                <div class="solution-tag">Domain: Audit & CA Practitioners</div>
-                <h3>Statutory Audits & Tax Verification</h3>
-                <p style="color:var(--text-secondary); margin-bottom: 20px;">
-                    Chartered accountants verify hundreds of business clauses against shifting tax codes. Manual review leads to missed audit flags and compliance penalties.
-                </p>
-                <ul class="industry-list">
-                    <li>Cross-reference ledger items with Section 43B payment rules</li>
-                    <li>Identify depreciation rate mismatches between Companies Act & IT Act</li>
-                    <li>Verify Section 44AB tax audit reporting requirement checklists</li>
-                    <li>Confirm filing compliance timelines for special category accounts</li>
-                </ul>
+
+                <div class="arch-tech-stack">
+                    <div class="tech-pill">
+                        <h4>Milvus Vector DB</h4>
+                        <p>High-speed vector storage with dense + sparse vector indexing.</p>
+                    </div>
+                    <div class="tech-pill">
+                        <h4>Docling Parsing</h4>
+                        <p>Structure-aware PDF table & section hierarchy parser.</p>
+                    </div>
+                    <div class="tech-pill">
+                        <h4>FastAPI + Redis</h4>
+                        <p>Asynchronous multi-worker ingestion pipeline & tool execution.</p>
+                    </div>
+                    <div class="tech-pill">
+                        <h4>AWS / Docker Ready</h4>
+                        <p>Containerized deployment ready for AWS ECS, S3, and Bedrock.</p>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Beta Form -->
-    <section id="beta" class="container beta-section">
-        <div class="beta-box">
-            <h2>Request Beta & API Access</h2>
-            <p>We are currently onboarding utility operators and audit firms. Register your interest for pilot deployment.</p>
-            <div class="form-group">
-                <input type="email" class="form-input" placeholder="Enter your business email" id="beta-email">
-                <button class="btn btn-aws" onclick="submitBeta()">Get Started</button>
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">How It Works</h2>
+                <p class="section-subtitle">From plant telemetry and technical documents to ground-truth answers in 4 steps.</p>
+            </div>
+
+            <div class="steps-wrapper">
+                <div class="step-card">
+                    <div class="step-num">01</div>
+                    <h4 class="step-title">Connect & Ingest</h4>
+                    <p class="step-desc">Link OPC UA telemetry, SAP ERP connectors, and upload OEM manuals and safety SOP PDFs.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-num">02</div>
+                    <h4 class="step-title">Index & Vectorize</h4>
+                    <p class="step-desc">Background workers parse tables, headers, and tag namespaces into isolated Milvus vector collections.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-num">03</div>
+                    <h4 class="step-title">Agent Orchestration</h4>
+                    <p class="step-desc">AI agents query live sensors, inspect SAP inventory stock, and retrieve manual excerpts simultaneously.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-num">04</div>
+                    <h4 class="step-title">Grounded Output</h4>
+                    <p class="step-desc">Receive page-cited answers, maintenance parameters, and automated Permit-to-Work compliance reports.</p>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Founder Section -->
-    <section id="founder" class="container founder-section">
-        <h2 class="section-title">Meet the Founder</h2>
-        <p class="section-subtitle">Architecting systems that translate complex compliance paperwork into instant data structures.</p>
-        
-        <div class="founder-card">
-            <div class="founder-avatar">G</div>
-            <h3>Gunda Chandra Mouli</h3>
-            <p class="title">Founder & Software Architect</p>
-            <p class="bio">
-                Building AI solutions that optimize compliance workloads. Combining expertise in Python backend architectures, high-volume vector search, and customized retrieval-augmented pipelines to solve regulatory auditing bottle-necks in energy markets and corporate tax audits.
-            </p>
+    <!-- Stakeholder / Incubator Impact Section -->
+    <section id="impact" class="stakeholder-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Built for <span class="gradient-text">Industry & Cloud Partners</span></h2>
+                <p class="section-subtitle">Designed to deliver measurable ROI for plant operators, startup incubators, and cloud platform credit applications.</p>
+            </div>
+
+            <div class="stakeholder-grid">
+                <div class="stakeholder-card">
+                    <span class="stakeholder-tag">FOR PLANT MANAGERS & OPS</span>
+                    <h3 class="stakeholder-title">Reduce Downtime & MTTR</h3>
+                    <ul class="stakeholder-list">
+                        <li>60% reduction in Mean-Time-to-Repair (MTTR).</li>
+                        <li>Instant verification of torque specs, clearances & SOPs.</li>
+                        <li>Real-time SAP stock availability check before repairs.</li>
+                        <li>Zero risk of AI hallucinations on critical parameters.</li>
+                    </ul>
+                </div>
+
+                <div class="stakeholder-card">
+                    <span class="stakeholder-tag">FOR ACCELERATORS & VCs</span>
+                    <h3 class="stakeholder-title">High Barrier & Market Opportunity</h3>
+                    <ul class="stakeholder-list">
+                        <li>$45B+ TAM across Industrial IoT & Enterprise RAG.</li>
+                        <li>Proprietary IT/OT telemetry integration layer.</li>
+                        <li>Structure-aware hybrid search defensibility.</li>
+                        <li>Ready for enterprise pilot deployments.</li>
+                    </ul>
+                </div>
+
+                <div class="stakeholder-card">
+                    <span class="stakeholder-tag">FOR CLOUD HOSTING PLATFORMS</span>
+                    <h3 class="stakeholder-title">Cloud Grant & Infrastructure Ready</h3>
+                    <ul class="stakeholder-list">
+                        <li>Optimized for AWS / GCP container orchestration.</li>
+                        <li>Utilizes cloud vector stores & embedding models.</li>
+                        <li>Scalable async queue processing (Redis + FastAPI).</li>
+                        <li>Enterprise-grade TLS encryption & isolated tenant DBs.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-card">
+                <h2 class="cta-title">Ready to bring intelligence to your plant floor?</h2>
+                <p class="cta-subtitle">Connect SAP ERP, OPC UA machine telemetry, and OEM manuals to AI agents instantly.</p>
+                <button onclick="openModal('Request Enterprise Pilot')" class="btn btn-primary" style="padding: 16px 36px; font-size: 1.05rem;">
+                    Request Enterprise Pilot →
+                </button>
+            </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer>
+    <footer class="site-footer">
         <div class="container">
-            <div class="footer-logo">Milvia.ai</div>
-            <div class="footer-links">
-                <a href="#playground">Demo</a>
-                <a href="#aws-architecture">Infrastructure</a>
-                <a href="#solutions">Sectors</a>
-                <a href="mailto:your-email@example.com">Contact Support</a>
+            <div class="footer-grid">
+                <div class="footer-col brand">
+                    <h3>Milvia.ai</h3>
+                    <p>Enterprise Industrial AI Platform unifying SAP ERP, OPC UA telemetry, and OEM technical documentation into intelligent agents.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Platform</h4>
+                    <ul>
+                        <li><a href="#features">Capabilities</a></li>
+                        <li><a href="#demo">Interactive Demo</a></li>
+                        <li><a href="#architecture">Cloud Architecture</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Partners & Grants</h4>
+                    <ul>
+                        <li><a href="#" onclick="openModal('Incubators & VCs')">Accelerator Pitch Deck</a></li>
+                        <li><a href="#" onclick="openModal('Cloud Credits Application')">AWS Cloud Grant Deck</a></li>
+                        <li><a href="#" onclick="openModal('Enterprise Trial')">Plant Pilot Request</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contact & Legal</h4>
+                    <ul>
+                        <li><a href="#" onclick="alert('Support: contact@milvia.ai')">Support & Contact</a></li>
+                        <li><a href="#" onclick="alert('Privacy Policy: All data processed under non-training enterprise encryption.')">Privacy Policy</a></li>
+                        <li><a href="#" onclick="alert('Terms: Enterprise License Available Upon Request.')">Terms of Service</a></li>
+                    </ul>
+                </div>
             </div>
-            <p>&copy; 2026 Milvia.ai. All rights reserved.</p>
+
+            <div class="footer-bottom">
+                <p>© 2026 Milvia.ai. All rights reserved. Enterprise Industrial AI Architecture.</p>
+            </div>
         </div>
     </footer>
 
-    <!-- RAG Simulator Logic -->
-    <script>
-        const mockData = {
-            audit: {
-                title: "CA_Audit_Form_3CD_Compliance.pdf",
-                details: "Parsed with PyMuPDF • 18 Pages • Block-chunked with overlap",
-                questions: [
-                    "What are the reporting requirements for Section 43B disallowances?",
-                    "Identify potential compliance risks in depreciation calculations.",
-                    "Compare depreciation methods used with Income Tax Act rules."
-                ],
-                answers: {
-                    "What are the reporting requirements for Section 43B disallowances?": {
-                        retrieved: [
-                            "Page 12: Section 43B specifies that certain deductions (like taxes, duties, employee benefits) are allowed only on actual payment...",
-                            "Page 14: Clause 26 of Form 3CD requires chartered accountants to report the liability outstanding at the end of the financial year..."
-                        ],
-                        text: "Under **Section 43B** of the Income Tax Act, expenditures such as employer contributions to provident funds, taxes, and leave encashment are allowed only on an actual payment basis. For the tax audit in **Form 3CD (Clause 26)**, the practitioner must report: <br><br>1. Any sum payable at the start of the year that was paid during the year.<br>2. Any sum incurred during the year but unpaid before the due date of filing the return. <br><br><em>Recommendation:</em> Cross-reference ledger accounts with return filing dates to verify actual payment timelines."
-                    },
-                    "Identify potential compliance risks in depreciation calculations.": {
-                        retrieved: [
-                            "Page 7: Depreciation rates applied in financial statements: Computer systems @ 40%, Plant & Machinery @ 15%...",
-                            "Page 8: Discrepancy observed in life evaluation of intangible assets under Company Act vs Income Tax Act."
-                        ],
-                        text: "The primary compliance risk identified is the mismatch in **depreciation rates and asset classification**:<br><br>1. **Intangible Assets:** Amortized over 5 years in books, but IT Act requires depreciation at 25% on Block of Assets.<br>2. **Block of Assets:** Verify if additions made for more than 180 days received full rate, and additions for less than 180 days received half rate under Section 32."
-                    },
-                    "Compare depreciation methods used with Income Tax Act rules.": {
-                        retrieved: [
-                            "Page 9: Straight Line Method (SLM) used for books representation.",
-                            "Page 10: Written Down Value (WDV) block of assets method is mandatory for Income Tax Act reporting."
-                        ],
-                        text: "The financial statements utilize the **Straight Line Method (SLM)** as per Schedule II of the Companies Act, 2013. However, for tax audit filings, the **Written Down Value (WDV)** method is mandatory. <br><br><em>Reconciliation Required:</em> A comprehensive deferred tax asset/liability calculation must be prepared to account for the temporary difference between book depreciation and tax depreciation."
-                    }
-                }
-            },
-            utility: {
-                title: "Utility_Tariff_Order_MERC_2026.pdf",
-                details: "Parsed with PyMuPDF • 145 Pages • Grid-Structure parsing enabled",
-                questions: [
-                    "What are the solar net-metering tariff adjustments for commercial users?",
-                    "Summarize the wheeling charges structure for open access consumers.",
-                    "Are there any grid compliance penalties mentioned for power factor deviation?"
-                ],
-                answers: {
-                    "What are the solar net-metering tariff adjustments for commercial users?": {
-                        retrieved: [
-                            "Page 45: Solar Net-Metering rules for commercial consumers allow grid banking at ₹3.80/kWh offset...",
-                            "Page 47: Excess energy generated beyond 105% of consumer consumption will be purchased by the utility at the APPC rate."
-                        ],
-                        text: "According to the **MERC 2026 Tariff Order**, solar net-metering tariff adjustments for commercial users are structured as follows:<br><br>1. **Grid Offsetting:** Energy fed into the grid offset at a standard rate of **₹3.80 per kWh**.<br>2. **Banking Cycle:** Banking is permitted on a monthly cycle. Unutilized banked energy at the end of the financial year is settled by the distribution licensee at the **Average Power Purchase Cost (APPC)** of ₹3.20/kWh.<br>3. **Billing Cap:** Maximum net-metering capacity is capped at 100% of the sanctioned contract demand."
-                    },
-                    "Summarize the wheeling charges structure for open access consumers.": {
-                        retrieved: [
-                            "Page 89: Wheeling charges for 33 kV consumers are fixed at ₹0.18/kWh with 4.5% transmission losses.",
-                            "Page 91: HT consumers below 33 kV face wheeling charges of ₹0.55/kWh with 8.0% loss tracking."
-                        ],
-                        text: "The wheeling charges for **Open Access consumers** under the 2026 Tariff Order depend on voltage levels:<br><br>1. **EHV/HT (33 kV and above):** Wheeling charges are set at **₹0.18 per kWh**, with transmission losses pegged at **4.5%**.<br>2. **HT (Below 33 kV):** Wheeling charges are **₹0.55 per kWh**, with wheeling losses tracked at **8.0%**.<br>3. **Surcharge:** A cross-subsidy surcharge (CSS) of ₹1.45/kWh applies to third-party open access transactions."
-                    },
-                    "Are there any grid compliance penalties mentioned for power factor deviation?": {
-                        retrieved: [
-                            "Page 112: Penalty for power factor dropping below 0.90 is 1.5% premium on energy charges per 0.01 drop.",
-                            "Page 113: Power factor incentive of up to 1.0% is offered for maintaining power factor above 0.95."
-                        ],
-                        text: "Yes, the tariff order specifies clear compliance mechanisms for **Power Factor (PF)**:<br><br>1. **Penalties:** If the average monthly PF falls below **0.90**, a penalty is levied at **1.5%** of the energy charge billing for every 0.01 step drop.<br>2. **Incentives:** Consumers maintaining a PF above **0.95** receive a discount of **0.5%** on energy charges, rising to **1.0%** for a perfect PF of 1.00.<br>3. **Critical Threshold:** A PF below 0.85 can trigger immediate grid disconnection warnings."
-                    }
-                }
-            }
-        };
+    <!-- Interactive Modal -->
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <h3 id="modal-title-text" class="modal-title">Request Enterprise Access</h3>
+            <p class="modal-subtitle">Leave your details to schedule a plant pilot demo, pitch deck review, or cloud credits partnership.</p>
 
-        let currentTab = 'audit';
-
-        function selectTab(tab) {
-            currentTab = tab;
-            
-            // Toggle active classes on tab buttons
-            document.getElementById('tab-audit').classList.toggle('active', tab === 'audit');
-            document.getElementById('tab-utility').classList.toggle('active', tab === 'utility');
-            
-            // Update document meta info
-            document.getElementById('doc-title').innerText = mockData[tab].title;
-            document.getElementById('doc-details').innerText = mockData[tab].details;
-            
-            // Load questions
-            loadQuestions();
-            
-            // Reset Console
-            document.getElementById('console-output').innerHTML = `
-                <div class="console-welcome">
-                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 00-2 2z"></path></svg>
-                    <p>Select a question on the left to trace the pipeline execution...</p>
+            <form onsubmit="handleFormSubmit(event)">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" placeholder="John Doe" required>
                 </div>
-            `;
-        }
 
-        function loadQuestions() {
-            const container = document.getElementById('questions-container');
-            container.innerHTML = '';
-            
-            mockData[currentTab].questions.forEach(question => {
-                const btn = document.createElement('button');
-                btn.className = 'question-option';
-                btn.innerText = question;
-                btn.onclick = () => runQuery(question);
-                container.appendChild(btn);
+                <div class="form-group">
+                    <label for="email">Work Email</label>
+                    <input type="email" id="email" placeholder="name@company.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="interest">Interest Category</label>
+                    <select id="interest">
+                        <option value="Customer / Plant Pilot">Plant Manager / Enterprise Customer Pilot</option>
+                        <option value="Incubator / Accelerator">Startup Incubator / Accelerator Review</option>
+                        <option value="Cloud Credits Grant">Cloud Hosting Platform / AWS Grant Application</option>
+                        <option value="Other">General Inquiry</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px; margin-top: 10px;">
+                    Submit Inquiry →
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Interactive Demo Scenarios
+        const demoData = [
+            {
+                query: '"Turbine #4 vibration alert triggered. Check live telemetry, SAP stock for bearings, and OEM torque limits."',
+                response: 'Turbine #4 vibration is currently elevated at <strong>4.8 mm/s</strong> (threshold: 3.5 mm/s). SAP MM confirms <strong>14 units</strong> of replacement bearing BRG-6210-2RS in stock at Warehouse 1000. Per Siemens SOP Page 84, housing bolts must be torqued to <strong>120 Nm</strong>.',
+                sources: [
+                    'OPC UA • Live Telemetry',
+                    'SAP MM • Warehouse 1000',
+                    'Siemens-SOP.pdf • Page 84'
+                ]
+            },
+            {
+                query: '"Verify Permit-to-Work #8841 for High-Voltage Switchgear Maintenance against Siemens Safety SOP Page 104."',
+                response: 'Permit-to-Work #8841 is <strong>APPROVED</strong>. Electrical isolation steps for Busbar Section B matched Siemens Safety SOP Section 4.2 (Page 104). Grounding leads confirmed locked out with tag ID <strong>LOTO-9921</strong>.',
+                sources: [
+                    'PTW System • Permit #8841',
+                    'Siemens-Safety-SOP.pdf • Page 104',
+                    'LOTO Tag Registry • Section B'
+                ]
+            },
+            {
+                query: '"Audit Q3 valve supply agreement price variance against SAP ERP Purchase Order #4500912."',
+                response: 'Purchase Order #4500912 list price is <strong>$1,240 / unit</strong>. Original master agreement (Doc ID #AGR-2025-09) specifies volume discount price of <strong>$1,080 / unit</strong> for orders > 50 units. Price variance identified: <strong>+$160 / unit overbilling</strong>.',
+                sources: [
+                    'SAP ERP • PO #4500912',
+                    'Supply-Agreement-2025.pdf • Page 12',
+                    'Audit Findings • Variance Report'
+                ]
+            }
+        ];
+
+        function switchDemo(index) {
+            const tabs = document.querySelectorAll('.pg-tab-btn');
+            tabs.forEach((tab, i) => {
+                if (i === index) tab.classList.add('active');
+                else tab.classList.remove('active');
+            });
+
+            const data = demoData[index];
+            document.getElementById('demo-query').innerText = data.query;
+            document.getElementById('demo-response').innerHTML = data.response;
+
+            const sourcesContainer = document.getElementById('demo-sources');
+            sourcesContainer.innerHTML = '';
+            data.sources.forEach(src => {
+                const pill = document.createElement('span');
+                pill.className = 'source-pill';
+                pill.innerText = src;
+                sourcesContainer.appendChild(pill);
             });
         }
 
-        function runQuery(question) {
-            const consoleOutput = document.getElementById('console-output');
-            const data = mockData[currentTab].answers[question];
-            
-            consoleOutput.innerHTML = '';
-            
-            // Step 1: User Request Ingest
-            appendConsoleStep("1. AWS ALB API ROUTING", `API gateway routed question to FastAPI ECS Task container...`);
-            
-            setTimeout(() => {
-                // Step 2: Vector Search
-                appendConsoleStep("2. EMBEDDINGS PIPELINE", `Generating 1536-dimensional query vector via <code>gemini-embedding-2</code>...`);
-                
-                setTimeout(() => {
-                    // Step 3: Milvus Query
-                    let chunkText = "";
-                    data.retrieved.forEach(chunk => {
-                        chunkText += `<div class="retrieved-chunk">${chunk}</div>`;
-                    });
-                    
-                    appendConsoleStep("3. MILVUS EC2 DB SEARCH", `Queried database indexing. Similarity query complete in 4.2ms. Chunks loaded from S3 cache: ${chunkText}`);
-                    
-                    setTimeout(() => {
-                        // Step 4: Generation via Groq
-                        appendConsoleStep("4. GROQ API REASONING", `Sending context and query parameters to LLM completions pipeline...`);
-                        
-                        setTimeout(() => {
-                            // Final Output
-                            const responseEl = document.createElement('div');
-                            responseEl.className = 'console-step';
-                            responseEl.innerHTML = `
-                                <div class="console-step-head console-success">
-                                    <svg style="width:16px;height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                                    5. INFERENCE COMPLETE (0.38s latency)
-                                </div>
-                                <div class="console-step-body console-answer">
-                                    ${data.text}
-                                </div>
-                            `;
-                            consoleOutput.appendChild(responseEl);
-                            consoleOutput.scrollTop = consoleOutput.scrollHeight;
-                        }, 800);
-                        
-                    }, 1000);
-                    
-                }, 800);
-                
-            }, 600);
+        // Modal Logic
+        function openModal(title) {
+            document.getElementById('modal-title-text').innerText = title || 'Request Access';
+            document.getElementById('modal-overlay').classList.add('active');
         }
 
-        function appendConsoleStep(title, details) {
-            const consoleOutput = document.getElementById('console-output');
-            const stepEl = document.createElement('div');
-            stepEl.className = 'console-step';
-            stepEl.innerHTML = `
-                <div class="console-step-head">
-                    <svg style="width:12px;height:12px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-                    ${title}
-                </div>
-                <div class="console-step-body">
-                    ${details}
-                </div>
-            `;
-            consoleOutput.appendChild(stepEl);
-            consoleOutput.scrollTop = consoleOutput.scrollHeight;
+        function closeModal() {
+            document.getElementById('modal-overlay').classList.remove('active');
         }
 
-        function submitBeta() {
-            const emailInput = document.getElementById('beta-email');
-            if (emailInput.value) {
-                alert(`Thank you! Request received for ${emailInput.value}. We will contact you soon with API credentials.`);
-                emailInput.value = '';
-            } else {
-                alert('Please enter a valid email address.');
-            }
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            alert('Thank you! Your request has been received. Our team will contact you shortly.');
+            closeModal();
         }
 
-        // Initialize first tab
-        selectTab('audit');
+        // Close modal when clicking backdrop
+        document.getElementById('modal-overlay').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
     </script>
 </body>
 </html>
